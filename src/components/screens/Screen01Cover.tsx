@@ -12,7 +12,6 @@ import {
   PlayCircle,
   FlaskConical,
   Award,
-  Star,
   BookOpen,
   Rocket,
   ShieldCheck,
@@ -82,39 +81,6 @@ const COURSE_CATALOG = [
     duration: '15 Menit',
     icon: Award,
     desc: 'Kuis interaktif 5 soal, penilaian diri, dan ekspor laporan LKPD format PDF.',
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    name: 'Alya Putri Pratama',
-    role: 'Siswa Kelas XII MIPA 1',
-    school: 'SMAN 1 Nusantara',
-    rating: 5,
-    icon: GraduationCap,
-    iconColor: 'text-brand-700 bg-brand-50 border-brand-200',
-    quote:
-      'Animasi magnet keluar-masuk kumparan dengan panah arus kawat depan langsung bikin paham konsep Hukum Lenz yang selama ini abstrak di buku paket!',
-  },
-  {
-    name: 'Bima Aditya & Tim',
-    role: 'Ketua Kelompok 3 STEM',
-    school: 'SMAN 3 Kota Baru',
-    rating: 5,
-    icon: FlaskConical,
-    iconColor: 'text-brand-700 bg-brand-50 border-brand-200',
-    quote:
-      'Alur Engineering Design Process (EDP)-nya mantap! Dari brainstorming ide, sketsa desain, sampai uji prototipe generator mini terasa seperti insinyur sungguhan.',
-  },
-  {
-    name: 'Nadia Syakirah',
-    role: 'Siswa Kelas XII MIPA 2',
-    school: 'SMAN 5 Unggulan',
-    rating: 5,
-    icon: Lightbulb,
-    iconColor: 'text-brand-700 bg-brand-50 border-brand-200',
-    quote:
-      'Fitur ekspor Portofolio LKPD PDF sangat memudahkan pengumpulan tugas ke guru. Desainnya cerah, interaktif, dan seru banget buat belajar!',
   },
 ];
 
@@ -603,57 +569,6 @@ export const Screen01Cover: React.FC = () => {
               <div className="text-[10px] text-emerald-700 font-bold">Screen 17 • Buka</div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          STUDENT TESTIMONIALS (SUARA SISWA & REKAN BELAJAR)
-          ========================================================= */}
-      <section className="space-y-6">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <div className="badge inline-flex items-center gap-1.5 px-3 py-1 bg-brand-50 border-brand-200 text-brand-700 text-xs font-bold font-mono">
-            <Star className="w-3.5 h-3.5 text-brand-700 fill-brand-700" />
-            <span>TESTIMONI PEMBELAJARAN</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900">
-            Pengalaman Siswa Belajar Fisika STEM
-          </h2>
-          <p className="text-sm text-slate-600">
-            Lihat bagaimana interaktivitas modul ini membantu rekan-rekanmu memahami konsep induksi elektromagnetik secara menyenangkan.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {TESTIMONIALS.map((t, idx) => {
-            const Icon = t.icon;
-            return (
-              <div
-                key={idx}
-                className="card p-6 flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center gap-1">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
-                    ))}
-                  </div>
-                  <p className="text-xs text-slate-700 leading-relaxed italic">
-                    "{t.quote}"
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center border shrink-0 ${t.iconColor}`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-slate-900">{t.name}</div>
-                    <div className="text-[11px] text-slate-500">{t.role} • {t.school}</div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
         </div>
       </section>
 
