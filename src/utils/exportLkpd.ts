@@ -114,9 +114,6 @@ export function openPrintablePortfolio(raw: EModulState) {
       <tr>
         <td style="padding:6px;border:1px solid #cbd5e1;">${row.trialLabel}</td>
         <td style="padding:6px;border:1px solid #cbd5e1;">${row.voltage || '-'}</td>
-        <td style="padding:6px;border:1px solid #cbd5e1;">${row.turns || '-'}</td>
-        <td style="padding:6px;border:1px solid #cbd5e1;">${row.speed || '-'}</td>
-        <td style="padding:6px;border:1px solid #cbd5e1;">${row.magnetCondition || '-'}</td>
         <td style="padding:6px;border:1px solid #cbd5e1;">${row.ledLit}</td>
       </tr>`
     )
@@ -166,7 +163,7 @@ export function openPrintablePortfolio(raw: EModulState) {
       <div class="section">
         <h3>3. Data Pengujian & Iterasi Perbaikan (V1 &rarr; V2)</h3>
         <table>
-          <thead><tr><th>Uji</th><th>Tegangan</th><th>Lilitan</th><th>Kecepatan</th><th>Magnet</th><th>LED</th></tr></thead>
+          <thead><tr><th>Uji</th><th>Tegangan</th><th>LED</th></tr></thead>
           <tbody>${testingHtml}</tbody>
         </table>
         <p><strong>Status Keberhasilan V1:</strong> ${state.designSuccessStatus || '-'} | <strong>Penyebab:</strong> ${state.failureCauseAnalysis || '-'}</p>

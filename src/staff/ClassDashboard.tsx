@@ -427,10 +427,10 @@ const GroupDetail: React.FC<{ g: GroupSummary; onClose: () => void }> = ({ g, on
           <section className="space-y-1.5">
             <h3 className="text-sm font-display font-bold text-slate-900">Data uji</h3>
             <div className="overflow-x-auto rounded-lg border border-slate-200">
-              <table className="w-full text-xs text-left min-w-[520px]">
-                <thead className="bg-slate-50 text-slate-600"><tr>{['Percobaan', 'Tegangan', 'Lilitan', 'Kecepatan', 'Kondisi magnet', 'LED'].map((h) => <th key={h} scope="col" className="px-2 py-1.5">{h}</th>)}</tr></thead>
+              <table className="w-full text-xs text-left min-w-[360px]">
+                <thead className="bg-slate-50 text-slate-600"><tr>{['Percobaan', 'Tegangan', 'LED'].map((h) => <th key={h} scope="col" className="px-2 py-1.5">{h}</th>)}</tr></thead>
                 <tbody className="divide-y divide-slate-200">
-                  {d.trials.map((t) => <tr key={t.id}>{[t.trial_label, t.voltage, t.turns, t.speed, t.magnet_condition, t.led_lit].map((v, idx) => <td key={idx} className="px-2 py-1.5">{v || '-'}</td>)}</tr>)}
+                  {d.trials.map((t) => <tr key={t.id}>{[t.trial_label, t.voltage, t.led_lit].map((v, idx) => <td key={idx} className="px-2 py-1.5">{v || '-'}</td>)}</tr>)}
                 </tbody>
               </table>
             </div>

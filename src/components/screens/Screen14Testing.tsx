@@ -63,14 +63,11 @@ export const Screen14Testing: React.FC = () => {
         {/* Interactive Testing Table */}
         <p className="sm:hidden -mb-3 text-[11px] text-slate-500">Geser tabel ke samping untuk melihat semua kolom.</p>
         <div className="relative overflow-x-auto rounded-xl border border-slate-200 bg-white">
-          <table className="w-full text-left border-collapse min-w-[580px]">
+          <table className="w-full text-left border-collapse min-w-[380px]">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs font-mono font-semibold text-slate-700">
                 <th className="py-3 px-2">Percobaan</th>
                 <th className="py-3 px-2">Tegangan (V)</th>
-                <th className="py-3 px-2">Lilitan</th>
-                <th className="py-3 px-2">Kecepatan</th>
-                <th className="py-3 px-2">Kondisi Magnet</th>
                 <th className="py-3 px-2">LED Menyala</th>
                 <th className="py-3 px-2 text-center"><span className="sr-only">Aksi</span></th>
               </tr>
@@ -93,35 +90,6 @@ export const Screen14Testing: React.FC = () => {
                       onChange={(e) => updateRow(row.id, { voltage: e.target.value })}
                       placeholder="Contoh: 1.8 V"
                       className="input w-full px-2.5 py-1.5 font-mono text-xs"
-                    />
-                  </td>
-                  <td className="p-1.5">
-                    <input
-                      type="text"
-                      value={row.turns}
-                      onChange={(e) => updateRow(row.id, { turns: e.target.value })}
-                      placeholder="Contoh: 600"
-                      className="input w-full px-2.5 py-1.5 font-mono text-xs"
-                    />
-                  </td>
-                  <td className="p-1.5">
-                    <select
-                      value={row.speed}
-                      onChange={(e) => updateRow(row.id, { speed: e.target.value })}
-                      className="input w-full px-2.5 py-1.5 text-xs"
-                    >
-                      <option value="Lambat">Lambat</option>
-                      <option value="Sedang">Sedang</option>
-                      <option value="Cepat">Cepat</option>
-                    </select>
-                  </td>
-                  <td className="p-1.5">
-                    <input
-                      type="text"
-                      value={row.magnetCondition}
-                      onChange={(e) => updateRow(row.id, { magnetCondition: e.target.value })}
-                      placeholder="Contoh: 4 Neodymium"
-                      className="input w-full px-2.5 py-1.5 text-xs"
                     />
                   </td>
                   <td className="p-1.5">
