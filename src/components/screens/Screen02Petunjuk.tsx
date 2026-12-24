@@ -43,7 +43,7 @@ const GUIDE_ITEMS = [
     color: 'text-brand-700',
     bg: 'bg-brand-50 border-brand-200',
     description: 'Bagian untuk menyelesaikan masalah nyata melalui ide dan rancangan kreatif.',
-    targetScreen: 10,
+    targetScreen: 11,
   },
   {
     name: 'Kolaborasi',
@@ -51,7 +51,7 @@ const GUIDE_ITEMS = [
     color: 'text-brand-700',
     bg: 'bg-brand-50 border-brand-200',
     description: 'Bagian untuk bekerja sama, berbagi ide, dan menyelesaikan tugas bersama teman.',
-    targetScreen: 11,
+    targetScreen: 12,
   },
   {
     name: 'Evaluasi',
@@ -59,7 +59,7 @@ const GUIDE_ITEMS = [
     color: 'text-brand-700',
     bg: 'bg-brand-50 border-brand-200',
     description: 'Bagian untuk mengerjakan soal dan mengukur pemahaman terhadap materi.',
-    targetScreen: 14,
+    targetScreen: 15,
   },
   {
     name: 'Refleksi',
@@ -67,7 +67,7 @@ const GUIDE_ITEMS = [
     color: 'text-brand-700',
     bg: 'bg-brand-50 border-brand-200',
     description: 'Bagian untuk melihat kembali pengalaman belajar, memahami hal yang sudah dikuasai, dan mengetahui hal yang perlu diperbaiki.',
-    targetScreen: 17,
+    targetScreen: 18,
   },
 ];
 

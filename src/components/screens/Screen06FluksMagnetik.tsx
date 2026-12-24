@@ -48,14 +48,38 @@ export const Screen06FluksMagnetik: React.FC = () => {
             <span>EKSPLORASI KONSEP • BAGIAN A</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-display font-bold text-slate-900">
-            A. Fluks Magnetik
+            Pernahkah Kamu Memperhatikan Air Hujan?
           </h1>
-          <p className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl">
-            Fluks magnetik adalah ukuran banyaknya garis medan magnet yang menembus suatu bidang kumparan. Besarnya fluks dipengaruhi oleh{' '}
-            <strong className="text-brand-700 font-bold">kuat medan magnet (B)</strong>,{' '}
-            <strong className="text-brand-700 font-bold">luas bidang (A)</strong>, dan{' '}
-            <strong className="text-brand-700 font-bold">sudut kemiringan normal bidang (θ)</strong>.
-          </p>
+          <div className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl space-y-3">
+            <p>
+              Ketika hujan turun, pernahkah kamu memperhatikan bahwa jumlah air yang tertampung pada sebuah permukaan dipengaruhi oleh ukuran dan posisi permukaan tersebut?
+            </p>
+          </div>
+          <figure className="space-y-1.5 max-w-3xl">
+            <img
+              src="/media/fluks-hujan.jpeg"
+              alt="Tiga permukaan kayu (datar, miring, dan tegak) menampung air hujan ke dalam wadah"
+              className="w-full rounded-xl border border-slate-200 object-cover"
+            />
+            <figcaption className="text-xs text-slate-600 font-medium">Air hujan yang tertampung berbeda pada permukaan datar, miring, dan tegak.</figcaption>
+          </figure>
+          <div className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl space-y-3">
+            <p>
+              Permukaan yang menghadap langsung ke arah datangnya hujan akan menerima lebih banyak air dibandingkan permukaan yang dimiringkan. Demikian pula, permukaan yang lebih luas dapat menerima lebih banyak air.
+            </p>
+            <p>
+              Menariknya, fenomena serupa dapat kita temukan dalam dunia kemagnetan. Medan magnet yang menembus suatu bidang juga dipengaruhi oleh kuat medan magnet, luas bidang, dan orientasi bidang tersebut.
+            </p>
+            <p>
+              Bagaimana hal itu dapat terjadi? Mengapa posisi suatu bidang dapat memengaruhi banyaknya medan magnet yang menembusnya? Mari kita selidiki melalui pembelajaran tentang <strong className="text-brand-700">Fluks Magnetik</strong>!
+            </p>
+            <p>
+              Bayangkan jika air hujan digantikan oleh medan magnet yang menembus suatu bidang. Apakah jumlah medan magnet yang menembus bidang tersebut juga dapat berbeda ketika luas atau posisi bidang diubah? Apakah kuat medan magnet juga berpengaruh?
+            </p>
+            <p>
+              Dalam fisika, ukuran yang menyatakan banyaknya medan magnet yang menembus suatu bidang disebut <strong className="text-brand-700">fluks magnetik (Φ)</strong>. Besarnya dipengaruhi oleh <strong className="text-brand-700">kuat medan magnet (B)</strong>, <strong className="text-brand-700">luas bidang (A)</strong>, dan <strong className="text-brand-700">sudut (θ)</strong> antara arah medan magnet dengan garis normal bidang.
+            </p>
+          </div>
         </div>
 
         {/* Equation & Interactive Variable Pills */}

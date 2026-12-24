@@ -38,14 +38,15 @@ export const SCREENS: ScreenMeta[] = [
   { id: 7, code: 'S7', title: 'Hukum Faraday & Simulator GGL', shortTitle: 'Hukum Faraday', pillar: 'materi', phase: 'Konsep & Simulasi' },
   { id: 8, code: 'S8', title: 'Hukum Lenz & Arah Arus Induksi', shortTitle: 'Hukum Lenz', pillar: 'materi', phase: 'Konsep & Simulasi' },
   { id: 9, code: 'S9', title: 'Eksperimen Learning Kit', shortTitle: 'Learning Kit', pillar: 'eksperimen', phase: 'Eksperimen Lab' },
-  { id: 10, code: 'S10', title: 'Tantangan STEM: Generator Mini', shortTitle: 'Tantangan STEM', pillar: 'tantangan', phase: 'STEM EDP' },
-  { id: 11, code: 'S11', title: 'Brainstorming Papan Ide Digital', shortTitle: 'Brainstorming', pillar: 'kolaborasi', phase: 'STEM EDP' },
-  { id: 12, code: 'S12', title: 'Sketsa Desain Generator', shortTitle: 'Sketsa Desain', pillar: 'tantangan', phase: 'STEM EDP' },
-  { id: 13, code: 'S13', title: 'Membuat Prototipe (Create)', shortTitle: 'Prototipe', pillar: 'kolaborasi', phase: 'STEM EDP' },
-  { id: 14, code: 'S14', title: 'Testing & Uji Data Prototipe', shortTitle: 'Testing', pillar: 'evaluasi', phase: 'STEM EDP' },
-  { id: 15, code: 'S15', title: 'Improve & Redesign (Versi 2)', shortTitle: 'Improve', pillar: 'tantangan', phase: 'STEM EDP' },
-  { id: 16, code: 'S16', title: 'Presentasi Kelompok', shortTitle: 'Presentasi', pillar: 'kolaborasi', phase: 'Evaluasi & Refleksi' },
-  { id: 17, code: 'S17', title: 'Refleksi Diri & Kolaborasi', shortTitle: 'Refleksi', pillar: 'refleksi', phase: 'Evaluasi & Refleksi' },
+  { id: 10, code: 'S10', title: 'Penerapan Induksi Elektromagnetik', shortTitle: 'Penerapan', pillar: 'eksperimen', phase: 'Eksperimen Lab' },
+  { id: 11, code: 'S11', title: 'Tantangan STEM: Generator Mini', shortTitle: 'Tantangan STEM', pillar: 'tantangan', phase: 'STEM EDP' },
+  { id: 12, code: 'S12', title: 'Brainstorming Papan Ide Digital', shortTitle: 'Brainstorming', pillar: 'kolaborasi', phase: 'STEM EDP' },
+  { id: 13, code: 'S13', title: 'Sketsa Desain Generator', shortTitle: 'Sketsa Desain', pillar: 'tantangan', phase: 'STEM EDP' },
+  { id: 14, code: 'S14', title: 'Membuat Prototipe (Create)', shortTitle: 'Prototipe', pillar: 'kolaborasi', phase: 'STEM EDP' },
+  { id: 15, code: 'S15', title: 'Testing & Uji Data Prototipe', shortTitle: 'Testing', pillar: 'evaluasi', phase: 'STEM EDP' },
+  { id: 16, code: 'S16', title: 'Improve & Redesign (Versi 2)', shortTitle: 'Improve', pillar: 'tantangan', phase: 'STEM EDP' },
+  { id: 17, code: 'S17', title: 'Presentasi Kelompok', shortTitle: 'Presentasi', pillar: 'kolaborasi', phase: 'Evaluasi & Refleksi' },
+  { id: 18, code: 'S18', title: 'Refleksi Diri & Kolaborasi', shortTitle: 'Refleksi', pillar: 'refleksi', phase: 'Evaluasi & Refleksi' },
 ];
 
 export const DEFAULT_ROLES: RoleAssignment[] = [
@@ -238,16 +239,31 @@ export const ModulProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [state, setState] = useState<EModulState>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
+      const layoutVersion = localStorage.getItem('emodul_screen_layout');
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<EModulState>;
+        let currentScreen = parsed.currentScreen ?? INITIAL_STATE.currentScreen;
+        let visitedScreens = Array.isArray(parsed.visitedScreens) ? parsed.visitedScreens : INITIAL_STATE.visitedScreens;
+        if (layoutVersion !== '18') {
+          currentScreen = currentScreen >= 10 ? Math.min(18, currentScreen + 1) : currentScreen;
+          visitedScreens = Array.from(
+            new Set(visitedScreens.map((v) => (v >= 10 ? Math.min(18, v + 1) : v)))
+          ).sort((a, b) => a - b);
+          localStorage.setItem('emodul_screen_layout', '18');
+        }
         return {
           ...INITIAL_STATE,
           ...parsed,
+          currentScreen,
+          visitedScreens,
           identity: { ...INITIAL_STATE.identity, ...(parsed.identity || {}) },
           creativityScores: { ...INITIAL_STATE.creativityScores, ...(parsed.creativityScores || {}) },
           collaborationScores: { ...INITIAL_STATE.collaborationScores, ...(parsed.collaborationScores || {}) },
           presentationPoints: { ...INITIAL_STATE.presentationPoints, ...(parsed.presentationPoints || {}) },
         };
+      }
+      if (layoutVersion !== '18') {
+        localStorage.setItem('emodul_screen_layout', '18');
       }
     } catch {
       // Fallback to initial state if storage is unavailable
@@ -509,7 +525,7 @@ export const ModulProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const combinedStatus = combineStatus(syncStatus, groupSync.status);
 
   const setScreen = (screenNumber: number) => {
-    const clamped = Math.max(1, Math.min(17, screenNumber));
+    const clamped = Math.max(1, Math.min(18, screenNumber));
     setState((prev) => ({
       ...prev,
       currentScreen: clamped,

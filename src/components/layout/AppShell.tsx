@@ -34,10 +34,10 @@ const PILLAR_NAV: { id: NavPillar; label: string; icon: React.ComponentType<{ cl
   { id: 'home', label: 'Home', icon: Home, targetScreen: 1 },
   { id: 'materi', label: 'Materi', icon: PlayCircle, targetScreen: 5 },
   { id: 'eksperimen', label: 'Eksperimen', icon: FlaskConical, targetScreen: 9 },
-  { id: 'tantangan', label: 'Tantangan', icon: Lightbulb, targetScreen: 10 },
-  { id: 'kolaborasi', label: 'Kolaborasi', icon: Users, targetScreen: 11 },
-  { id: 'evaluasi', label: 'Evaluasi', icon: ClipboardCheck, targetScreen: 14 },
-  { id: 'refleksi', label: 'Refleksi', icon: RefreshCw, targetScreen: 17 },
+  { id: 'tantangan', label: 'Tantangan', icon: Lightbulb, targetScreen: 11 },
+  { id: 'kolaborasi', label: 'Kolaborasi', icon: Users, targetScreen: 12 },
+  { id: 'evaluasi', label: 'Evaluasi', icon: ClipboardCheck, targetScreen: 15 },
+  { id: 'refleksi', label: 'Refleksi', icon: RefreshCw, targetScreen: 18 },
 ];
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -161,7 +161,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               type="button"
               onClick={() => {
                 if (window.confirm(online
-                  ? 'Reset jawaban pribadi di akun ini? Jawaban di server juga akan terhapus. Isian kelompok (Screen 9–16) tidak ikut terhapus.'
+                  ? 'Reset jawaban pribadi di akun ini? Jawaban di server juga akan terhapus. Isian kelompok (Screen 9 dan 11–17) tidak ikut terhapus.'
                   : 'Reset seluruh jawaban dan kembali ke Screen 1?')) {
                   resetAllData();
                 }
@@ -216,7 +216,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <div className="lg:sticky lg:top-24 space-y-4">
             {sidebarOpen && (
               <div className="flex items-center justify-between lg:hidden pb-2 border-b border-slate-200">
-                <span className="font-display font-bold text-sm text-slate-900">Daftar Screen (1–17)</span>
+                <span className="font-display font-bold text-sm text-slate-900">Daftar Screen (1–18)</span>
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
@@ -253,14 +253,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               )}
             </div>
 
-            {/* 17 Screen Stepper */}
+            {/* 18 Screen Stepper */}
             <nav
-              aria-label="Navigasi 17 Screen"
+              aria-label="Navigasi 18 Screen"
               className="p-2 rounded-xl bg-white border border-slate-200 max-h-[calc(100vh-220px)] overflow-y-auto space-y-0.5"
             >
               <div className="px-2.5 pt-1.5 pb-2 text-[11px] font-mono uppercase tracking-wider font-semibold text-slate-500 flex items-center justify-between">
-                <span>Navigasi 17 Screen</span>
-                <span className="text-brand-700">{state.currentScreen}/17</span>
+                <span>Navigasi 18 Screen</span>
+                <span className="text-brand-700">{state.currentScreen}/18</span>
               </div>
               {SCREENS.map((scr) => {
                 const isCurrent = state.currentScreen === scr.id;
@@ -311,13 +311,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200">
             <div className="flex items-center gap-2 text-xs">
               <span className="font-mono font-semibold px-2.5 py-1 rounded-md bg-brand-600 text-white">
-                SCREEN {activeScreenMeta.id} / 17
+                SCREEN {activeScreenMeta.id} / 18
               </span>
               <span className="text-slate-400">•</span>
               <span className="text-slate-700 font-semibold">{activeScreenMeta.phase}</span>
               <span className="text-slate-400 hidden sm:inline">•</span>
               <span className="text-slate-900 font-semibold hidden sm:inline">{activeScreenMeta.title}</span>
-              {groupShared && state.currentScreen >= 9 && state.currentScreen <= 16 && (
+              {groupShared && (state.currentScreen === 9 || (state.currentScreen >= 11 && state.currentScreen <= 17)) && (
                 <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[11px] font-semibold">
                   <Users className="w-3 h-3" aria-hidden="true" /> Dibagikan dengan {state.identity.groupName || 'kelompok'}
                 </span>
@@ -369,7 +369,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   ))}
                 </div>
 
-                {state.currentScreen < 17 ? (
+                {state.currentScreen < 18 ? (
                   <button
                     type="button"
                     onClick={nextScreen}

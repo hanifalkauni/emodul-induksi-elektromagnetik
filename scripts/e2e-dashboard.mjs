@@ -57,7 +57,7 @@ async function seed() {
   await admin.from('student_state').insert([
     { student_id: ani, current_screen: 11, visited_screens: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], completion_percent: 65,
       data: { initialHypothesis: `Hipotesis Ani ${XSS}`, guidingAnswers: { 0: 'Muncul arus' }, lenzAnswer: 'Arah berlawanan', creativityScores: { manyIdeas: 4 } } },
-    { student_id: budi, current_screen: 17, visited_screens: [...Array(17).keys()].map((x) => x + 1), completion_percent: 100, data: {} },
+    { student_id: budi, current_screen: 18, visited_screens: [...Array(18).keys()].map((x) => x + 1), completion_percent: 100, data: {} },
   ]);
   for (const [author, title] of [[ani, 'Ide Ani 1'], [ani, 'Ide Ani 2'], [budi, 'Ide Budi 1']]) {
     await admin.from('ideas').insert({ id: randomUUID(), group_id: g1.id, author_id: author, author_name: 'x', title, description: 'Deskripsi ide' });

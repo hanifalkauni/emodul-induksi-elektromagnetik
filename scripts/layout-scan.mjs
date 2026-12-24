@@ -1,4 +1,4 @@
-// Pindai tata letak ke-17 layar di beberapa lebar: halaman melebar, elemen keluar layar,
+// Pindai tata letak ke-18 layar di beberapa lebar: halaman melebar, elemen keluar layar,
 // wadah yang menggulung horizontal (konten terpotong), dan tumpang tindih di header.
 //   PW_CORE=... node scripts/layout-scan.mjs <baseUrl> [theme]
 import { pathToFileURL } from 'node:url';
@@ -24,11 +24,11 @@ await page.getByRole('button', { name: /Contoh Data/ }).click().catch(() => {});
 let total = 0;
 for (const w of widths) {
   await page.setViewportSize({ width: w, height: 900 });
-  for (let screen = 1; screen <= 17; screen++) {
+  for (let screen = 1; screen <= 18; screen++) {
     await page.evaluate((screen) => {
       const raw = JSON.parse(localStorage.getItem('emodul_induksi_elektromagnetik_v1') || '{}');
       raw.currentScreen = screen;
-      raw.visitedScreens = Array.from({ length: 17 }, (_, i) => i + 1);
+      raw.visitedScreens = Array.from({ length: 18 }, (_, i) => i + 1);
       localStorage.setItem('emodul_induksi_elektromagnetik_v1', JSON.stringify(raw));
     }, screen);
     await page.reload();

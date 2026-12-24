@@ -38,15 +38,15 @@ const rows = [
 ];
 const p = progressCsv(rows, 'XII 1', NOW).split('\r\n');
 ok('CSV progres: satu baris per siswa + judul', p.length === 4 && p[3] === '');
-ok('CSV progres: layar terakhir berlabel', p[1].includes('9. Learning Kit') && p[1].includes('47') && p[1].includes('8/17'));
+ok('CSV progres: layar terakhir berlabel', p[1].includes('9. Learning Kit') && p[1].includes('47') && p[1].includes('8/18'));
 ok('CSV progres: status terkunci tercatat', p[2].includes('Terkunci'));
 
 const a = answersCsv(rows, 'XII 1',
-  { s1: { initialHypothesis: 'Magnet bergerak', guidingAnswers: { 0: 'jawab 1', 4: 'jawab 5' }, creativityScores: { manyIdeas: 3, newSolution: 0 }, lenzAnswer: 'Lenz' } },
+  { s1: { initialHypothesis: 'Magnet bergerak', guidingAnswers: { 0: 'jawab 1', 3: 'jawab 4' }, creativityScores: { manyIdeas: 3, newSolution: 0 }, lenzAnswer: 'Lenz' } },
   { g1: { finalSelectedIdea: 'Ide final', designSuccessStatus: 'Sebagian' } });
 const [head, r1, r2] = a.replace('\uFEFF', '').split('\r\n').map((l) => l.split(';'));
 const col = (name) => head.indexOf(name);
-ok('CSV jawaban: kolom hipotesis dan pemantik', r1[col('Hipotesis awal')] === 'Magnet bergerak' && r1[col('Pertanyaan pemantik 1')] === 'jawab 1' && r1[col('Pertanyaan pemantik 5')] === 'jawab 5');
+ok('CSV jawaban: kolom hipotesis dan pemantik', r1[col('Hipotesis awal')] === 'Magnet bergerak' && r1[col('Pertanyaan pemantik 1')] === 'jawab 1' && r1[col('Pertanyaan pemantik 4')] === 'jawab 4');
 ok('CSV jawaban: skor 0 dianggap kosong', r1[col('Kreativitas: Banyak ide')] === '3' && r1[col('Kreativitas: Solusi baru')] === '');
 ok('CSV jawaban: isian kelompok ikut', r1[col('Kelompok: Ide final')] === 'Ide final' && r1[col('Kelompok: Berhasil (V1)')] === 'Sebagian');
 ok('CSV jawaban: siswa tanpa kelompok/data tetap ada barisnya', Boolean(r2) && r2[col('Kelompok: Ide final')] === '');
@@ -60,7 +60,7 @@ ok('Status: nonaktif > terkunci > PIN baru > aktif',
   studentStatus({ status: 'active', locked_until: new Date(NOW + 1000).toISOString(), must_change_pin: true }, NOW).key === 'locked' &&
   studentStatus({ status: 'active', locked_until: new Date(NOW - 1000).toISOString(), must_change_pin: true }, NOW).key === 'pin' &&
   studentStatus({ status: 'active', locked_until: null, must_change_pin: false }, NOW).key === 'active');
-ok('Label layar', screenLabel(17) === '17. Refleksi' && screenLabel(1) === '1. Cover');
+ok('Label layar', screenLabel(18) === '18. Refleksi' && screenLabel(17) === '17. Presentasi' && screenLabel(10) === '10. Penerapan' && screenLabel(1) === '1. Cover');
 ok('Poin presentasi dibaca dari kunci terpisah (Fase 3) dan bentuk lama', presentationPoint({ 'presentationPoints.masalah': 'baru' }, 'masalah') === 'baru' &&
   presentationPoint({ presentationPoints: { masalah: 'lama' } }, 'masalah') === 'lama');
 

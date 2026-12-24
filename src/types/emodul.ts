@@ -181,7 +181,7 @@ export interface EModulState {
   };
   presentationSlideLink: string;
 
-  // Screen 17: Refleksi
+  // Screen 18: Refleksi
   googleFormUrl: string;
   creativityScores: CreativityScores;
   collaborationScores: CollaborationScores;

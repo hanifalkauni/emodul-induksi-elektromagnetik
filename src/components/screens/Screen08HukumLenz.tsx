@@ -21,17 +21,47 @@ export const Screen08HukumLenz: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="card p-6 sm:p-8 space-y-6">
-        <div className="space-y-2">
-          <div className="badge inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-50 border-brand-200 text-brand-700 text-xs font-bold font-mono">
-            <Compass className="w-4 h-4 text-brand-700" />
-            <span>EKSPLORASI KONSEP • HUKUM LENZ</span>
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <div className="badge inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-50 border-brand-200 text-brand-700 text-xs font-bold font-mono">
+              <Compass className="w-4 h-4 text-brand-700" aria-hidden="true" />
+              <span>EKSPLORASI KONSEP • HUKUM LENZ</span>
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-display font-bold text-slate-900">
+              Hukum Lenz
+            </h1>
+            <h2 className="text-lg sm:text-xl font-display font-semibold text-brand-700">
+              Mengapa Kumparan Seolah-olah Melawan Gerakan Magnet?
+            </h2>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-display font-bold text-slate-900">
-            Hukum Lenz
-          </h1>
-          <p className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl">
-            Menurut Lenz, <strong className="text-brand-700 font-bold">arah arus induksi selalu sedemikian rupa sehingga medan magnet yang dihasilkan menentang perubahan fluks magnetik yang menyebabkannya.</strong>
-          </p>
+
+          <div className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl space-y-3">
+            <p>
+              Pada pembelajaran sebelumnya, kalian telah mengetahui bahwa perubahan fluks magnetik dapat menghasilkan GGL induksi. Namun, tahukah kalian bahwa arus induksi yang muncul juga memiliki arah tertentu? Cobalah dekatkan magnet batang ke sebuah kumparan. Amati arah simpangan jarum galvanometer. Kemudian, tarik magnet menjauhi kumparan dan amati kembali jarumnya. Kalian akan menemukan bahwa arah simpangan jarum galvanometer berubah ketika arah gerakan magnet dibalik.
+            </p>
+            <p>
+              Mengapa hal tersebut terjadi? Apakah kumparan memiliki cara tertentu untuk merespons perubahan medan magnet? Mengapa medan magnet yang dihasilkan oleh arus induksi justru menentang perubahan yang terjadi?
+            </p>
+            <p>
+              Ternyata, arah arus induksi tidak muncul secara sembarangan. Ada prinsip fisika yang menjelaskan bagaimana arah arus induksi terbentuk, yaitu <strong className="text-brand-700">Hukum Lenz</strong>.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-brand-50 border border-brand-200 max-w-3xl">
+            <p className="text-sm font-medium text-slate-800 leading-relaxed">
+              <strong className="text-brand-900">Arah arus induksi sedemikian rupa sehingga medan magnet yang dihasilkannya menentang perubahan fluks yang menyebabkannya.</strong> Hukum ini konsisten dengan kekekalan energi: untuk menghasilkan energi listrik, sistem memerlukan usaha atau energi masukan.
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-slate-50 border border-slate-200 p-5 max-w-3xl space-y-2">
+            <h3 className="text-sm font-display font-bold text-slate-900">Langkah menentukan arah:</h3>
+            <ol className="list-decimal pl-5 space-y-1 text-sm font-medium text-slate-700">
+              <li>tentukan arah medan luar melalui loop;</li>
+              <li>tentukan apakah fluks bertambah atau berkurang;</li>
+              <li>tentukan arah medan induksi yang menentang perubahan;</li>
+              <li>gunakan kaidah tangan kanan untuk menentukan arah arus.</li>
+            </ol>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

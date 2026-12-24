@@ -12,6 +12,7 @@ import { Screen06FluksMagnetik } from './components/screens/Screen06FluksMagneti
 import { Screen07HukumFaraday } from './components/screens/Screen07HukumFaraday';
 import { Screen08HukumLenz } from './components/screens/Screen08HukumLenz';
 import { Screen09EksperimenKit } from './components/screens/Screen09EksperimenKit';
+import { Screen10Penerapan } from './components/screens/Screen10Penerapan';
 import { Screen10TantanganStem } from './components/screens/Screen10TantanganStem';
 import { Screen11Brainstorming } from './components/screens/Screen11Brainstorming';
 import { Screen12SketsaDesain } from './components/screens/Screen12SketsaDesain';
@@ -44,20 +45,22 @@ const ScreenRouter: React.FC = () => {
     case 9:
       return <Screen09EksperimenKit />;
     case 10:
-      return <Screen10TantanganStem />;
+      return <Screen10Penerapan />;
     case 11:
-      return <Screen11Brainstorming />;
+      return <Screen10TantanganStem />;
     case 12:
-      return <Screen12SketsaDesain />;
+      return <Screen11Brainstorming />;
     case 13:
-      return <Screen13MembuatPrototipe />;
+      return <Screen12SketsaDesain />;
     case 14:
-      return <Screen14Testing />;
+      return <Screen13MembuatPrototipe />;
     case 15:
-      return <Screen15Improve />;
+      return <Screen14Testing />;
     case 16:
-      return <Screen16Presentasi />;
+      return <Screen15Improve />;
     case 17:
+      return <Screen16Presentasi />;
+    case 18:
       return <Screen17Refleksi />;
     default:
       return <Screen01Cover />;

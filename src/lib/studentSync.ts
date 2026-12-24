@@ -35,7 +35,7 @@ export function toServerData(state: EModulState, excludeGroup = false): Record<s
 }
 
 export function cleanVisited(list: number[]): number[] {
-  return Array.from(new Set(list.filter((n) => Number.isInteger(n) && n >= 1 && n <= 17))).sort((a, b) => a - b);
+  return Array.from(new Set(list.filter((n) => Number.isInteger(n) && n >= 1 && n <= 18))).sort((a, b) => a - b);
 }
 
 export interface ServerStudentState {
@@ -57,7 +57,7 @@ export function applyServerState(local: EModulState, server: ServerStudentState)
   return {
     ...(merged as unknown as EModulState),
     identity: local.identity,
-    currentScreen: Math.min(17, Math.max(1, server.current_screen || 1)),
+    currentScreen: Math.min(18, Math.max(1, server.current_screen || 1)),
     visitedScreens: visited,
     lastSavedAt: server.updated_at,
   };

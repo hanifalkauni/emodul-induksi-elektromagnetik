@@ -138,7 +138,7 @@ async function run() {
     A.client.from('student_state').insert({ student_id: B.id, data: {} }).select());
   await expectDenied('A TIDAK bisa mengubah student_state C',
     A.client.from('student_state').update({ current_screen: 9 }).eq('student_id', C.id).select());
-  await expectDenied('current_screen di luar 1..17 ditolak',
+  await expectDenied('current_screen di luar 1..18 ditolak',
     A.client.from('student_state').update({ current_screen: 99 }).eq('student_id', A.id).select());
 
   console.log('\n-- Rahasia dan data akun --');

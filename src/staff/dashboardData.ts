@@ -38,19 +38,18 @@ export interface GroupSummary {
 
 export const MIN_IDEAS_PER_MEMBER = 2;
 
-/** Judul singkat layar 1-17 (sama dengan navigasi siswa). */
+/** Judul singkat layar 1-18 (sama dengan navigasi siswa). */
 export const SCREEN_TITLES = [
   'Cover', 'Petunjuk', 'Peta Belajar', 'Tujuan', 'Pemantik', 'Fluks Magnetik', 'Hukum Faraday', 'Hukum Lenz',
-  'Learning Kit', 'Tantangan STEM', 'Brainstorming', 'Sketsa Desain', 'Prototipe', 'Testing', 'Improve', 'Presentasi', 'Refleksi',
+  'Learning Kit', 'Penerapan', 'Tantangan STEM', 'Brainstorming', 'Sketsa Desain', 'Prototipe', 'Testing', 'Improve', 'Presentasi', 'Refleksi',
 ];
 export const screenLabel = (n: number) => `${n}. ${SCREEN_TITLES[n - 1] ?? '-'}`;
 
 export const GUIDING_QUESTIONS = [
-  'Apa yang terjadi ketika magnet digerakkan?',
-  'Mengapa LED dapat menyala?',
-  'Apakah magnet menghasilkan listrik?',
-  'Apa yang terjadi jika magnet digerakkan lebih cepat?',
-  'Bagaimana jika jumlah lilitan kumparan diperbanyak?',
+  'Mengapa ketiga alat tersebut (dinamo sepeda, genset, PLTA) dapat menghasilkan energi listrik?',
+  'Apa hubungan antara gerakan atau putaran dengan proses menghasilkan listrik?',
+  'Menurut kalian, bagaimana peran magnet dan kumparan dalam menghasilkan listrik?',
+  'Apakah semakin cepat gerakan atau putaran akan memengaruhi listrik yang dihasilkan? Mengapa?',
 ];
 export const CREATIVITY_ITEMS = [
   ['manyIdeas', 'Banyak ide'], ['differentIdeas', 'Ide berbeda'], ['developToDesign', 'Kembangkan desain'],
@@ -155,7 +154,7 @@ const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleString('id-ID',
 export function progressCsv(rows: ProgressRow[], className: string, now = Date.now()): string {
   const header = ['Kelas', 'Nama', 'NIS', 'Kelompok', 'Progres (%)', 'Layar terakhir', 'Layar dikunjungi', 'Masuk terakhir', 'Terakhir menyimpan', 'Status', 'Terdaftar'];
   return toCsv(header, rows.map((r) => [
-    className, r.student_name, r.nis, r.group_name ?? '', r.completion_percent, screenLabel(r.current_screen), `${r.visited_count}/17`,
+    className, r.student_name, r.nis, r.group_name ?? '', r.completion_percent, screenLabel(r.current_screen), `${r.visited_count}/18`,
     fmt(r.last_login_at), fmt(r.state_updated_at), studentStatus(r, now).text, fmt(r.created_at),
   ]));
 }

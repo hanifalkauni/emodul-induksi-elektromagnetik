@@ -22,7 +22,7 @@ for (const w of widths) {
     localStorage.setItem('emodul_theme', theme);
     localStorage.setItem('emodul_induksi_elektromagnetik_v1', JSON.stringify({
       currentScreen: screen,
-      visitedScreens: Array.from({ length: 17 }, (_, i) => i + 1),
+      visitedScreens: Array.from({ length: 18 }, (_, i) => i + 1),
       identity: { studentName: 'Alya Putri Pratama', studentClass: 'XII MIPA 2', groupName: 'Kelompok 3 (Faraday Squad)', schoolName: 'SMA Negeri 1 Nusantara' },
     }));
   }, { screen, theme });

@@ -1,13 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { HelpCircle, Play, Pause, Sparkles, CheckCircle2, Lightbulb, Image as ImageIcon } from 'lucide-react';
+import { HelpCircle, Play, Pause, Sparkles, CheckCircle2, Lightbulb, Video } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
 
 const GUIDING_QUESTIONS = [
-  'Apa yang terjadi ketika magnet digerakkan?',
-  'Mengapa LED dapat menyala?',
-  'Apakah magnet menghasilkan listrik?',
-  'Apa yang terjadi jika magnet digerakkan lebih cepat?',
-  'Bagaimana jika jumlah lilitan kumparan diperbanyak?',
+  'Mengapa ketiga alat tersebut (dinamo sepeda, genset, dan PLTA) dapat menghasilkan energi listrik?',
+  'Apa hubungan antara gerakan atau putaran dengan proses menghasilkan listrik?',
+  'Menurut kalian, bagaimana peran magnet dan kumparan dalam menghasilkan listrik?',
+  'Apakah semakin cepat gerakan atau putaran akan memengaruhi listrik yang dihasilkan? Mengapa?',
+];
+
+const VIDEO_SLOTS = [
+  { key: 'dinamo', title: 'Dinamo Sepeda', url: '' },
+  { key: 'genset', title: 'Genset', url: '' },
+  { key: 'plta', title: 'PLTA', url: '' },
 ];
 
 const COIL_X_LIST = [220, 234, 248, 262, 276, 290];
@@ -101,16 +106,52 @@ export const Screen05Pemantik: React.FC = () => {
             <span>FENOMENA PEMANTIK</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-display font-bold text-slate-900">
-            “Mengapa Lampu Bisa Menyala Tanpa Baterai?”
+            Dari Gerakan Menjadi Energi Listrik
           </h1>
-          <p className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl">
-            <strong className="text-slate-900">Situasi:</strong> Seorang siswa menggerakkan magnet keluar-masuk sebuah kumparan kawat tembaga. Tiba-tiba lampu LED yang terhubung pada kumparan menyala terang!
-          </p>
+          <div className="p-4 rounded-xl bg-brand-50 border border-brand-200 space-y-1">
+            <div className="text-xs font-mono font-bold text-brand-700 uppercase tracking-wider">Pertanyaan Esensial</div>
+            <p className="text-base sm:text-lg font-display font-bold text-brand-900">
+              Bagaimana energi gerak dapat diubah menjadi energi listrik melalui sistem magnet dan kumparan?
+            </p>
+          </div>
+          <div className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl space-y-3">
+            <p>
+              Pernahkah kalian memperhatikan lampu sepeda yang dapat menyala tanpa menggunakan baterai? Atau melihat genset yang mampu menyediakan listrik ketika terjadi pemadaman? Bagaimana pula air yang mengalir dari bendungan dapat dimanfaatkan untuk menghasilkan energi listrik bagi kehidupan sehari-hari?
+            </p>
+            <p>
+              Ketiga fenomena tersebut menunjukkan bahwa energi listrik dapat dihasilkan dengan memanfaatkan gerakan. Namun, <strong className="text-slate-900">bagaimana sebenarnya gerakan dapat menghasilkan listrik?</strong>
+            </p>
+          </div>
         </div>
 
-        {/* Interactive Video-like Demonstration + Storyboard Visual Gallery */}
+        {/* Ayo Amati Fenomenanya: 3 video */}
+        <div className="space-y-3">
+          <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900">Ayo Amati Fenomenanya!</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {VIDEO_SLOTS.map((v) => (
+              <div key={v.key} className="card p-3 space-y-2">
+                {v.url ? (
+                  <iframe
+                    src={v.url}
+                    title={`Video ${v.title}`}
+                    className="w-full aspect-video rounded-lg border border-slate-200"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className="w-full aspect-video rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center gap-2 text-slate-600">
+                    <Video className="w-8 h-8 text-brand-700" aria-hidden="true" />
+                    <span className="text-xs font-bold">Video segera hadir</span>
+                  </div>
+                )}
+                <p className="text-sm font-display font-bold text-slate-900 text-center">Video: {v.title}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Interactive Phenomenon Simulation */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-4">
+          <div className="lg:col-span-12 rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <span className="text-xs font-mono font-bold text-brand-700 uppercase tracking-wider">
                 ANIMASI FENOMENA INTERAKTIF
@@ -297,58 +338,42 @@ export const Screen05Pemantik: React.FC = () => {
               </p>
             </div>
           </div>
-
-          {/* Storyboard Visual References */}
-          <div className="lg:col-span-5 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-slate-700">
-              <ImageIcon className="w-4 h-4 text-brand-700" />
-              <span>REFERENSI VISUAL STORYBOARD</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl overflow-hidden border border-slate-200 bg-white p-1.5">
-                <img src="/media/image1.jpeg" alt="Demonstrasi magnet dan kumparan 1" className="w-full h-28 object-cover rounded-lg" />
-              </div>
-              <div className="rounded-xl overflow-hidden border border-slate-200 bg-white p-1.5">
-                <img src="/media/image2.png" alt="Demonstrasi magnet dan kumparan 2" className="w-full h-28 object-cover rounded-lg" />
-              </div>
-              <div className="col-span-2 rounded-xl overflow-hidden border border-slate-200 bg-white p-1.5">
-                <img src="/media/image3.jpeg" alt="Demonstrasi LED menyala pada rangkaian kumparan" className="w-full h-32 object-cover rounded-lg" />
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Big Question Banner */}
-        <div className="p-6 rounded-xl bg-brand-50 border border-brand-200 text-center">
-          <p className="text-xl sm:text-2xl font-display font-bold text-brand-900">
-            “Dari mana energi listrik tersebut berasal?”
-          </p>
-        </div>
-
-        {/* 5 Guiding Questions */}
+        {/* Guiding Questions */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-sm font-display font-bold text-slate-900">
             <HelpCircle className="w-4 h-4 text-brand-700" />
-            <span>Pertanyaan Pemantik (Diskusikan & Catat Jawaban Awalmu):</span>
+            <span>Pertanyaan Diskusi: Dari Gerakan Menjadi Energi Listrik</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <p className="text-sm font-medium text-slate-700">Setelah mengamati video dinamo sepeda, genset, dan PLTA, diskusikan pertanyaan berikut bersama kelompokmu!</p>
+          <div className="grid grid-cols-1 gap-3.5">
             {GUIDING_QUESTIONS.map((q, idx) => (
               <div key={idx} className="p-4 card space-y-2.5">
-                <p className="text-xs sm:text-sm font-bold text-slate-900">
+                <p className="text-sm font-bold text-slate-900">
                   {idx + 1}. {q}
                 </p>
-                <input
-                  type="text"
+                <textarea
+                  rows={3}
+                  aria-label={`Jawaban pertanyaan diskusi ${idx + 1}`}
                   value={state.guidingAnswers[idx] || ''}
                   onChange={(e) =>
                     updateState('guidingAnswers', { ...state.guidingAnswers, [idx]: e.target.value })
                   }
-                  placeholder="Tulis dugaan singkatmu..."
-                  className="input w-full px-3.5 py-2 text-xs sm:text-sm"
+                  placeholder="Tulis jawabanmu..."
+                  className="input w-full p-3 text-sm"
                 />
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Ayo Temukan Rahasianya */}
+        <div className="p-6 rounded-xl bg-brand-50 border border-brand-200 space-y-2">
+          <h2 className="text-lg sm:text-xl font-display font-bold text-brand-900">Ayo Temukan Rahasianya!</h2>
+          <p className="text-sm font-medium text-slate-800 leading-relaxed">
+            Ternyata, gerakan yang kita temukan pada dinamo sepeda, genset, dan PLTA dapat dimanfaatkan untuk menghasilkan energi listrik. Namun, bagaimana gerakan tersebut dapat menghasilkan listrik melalui magnet dan kumparan? Mari kita selidiki fenomena induksi elektromagnetik dan temukan bagaimana energi gerak dapat diubah menjadi energi listrik!
+          </p>
         </div>
 
         {/* Initial Hypothesis Editor */}

@@ -32,7 +32,7 @@ const COURSE_CATALOG = [
     badge: 'Orientasi',
     duration: '5 Menit',
     icon: Compass,
-    desc: 'Pahami navigasi 17 screen dan rute perjalanan belajar STEM & EDP.',
+    desc: 'Pahami navigasi 18 screen dan rute perjalanan belajar STEM & EDP.',
   },
   {
     pillar: 'Pilar 2',
@@ -311,7 +311,7 @@ export const Screen01Cover: React.FC = () => {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">
               <User className="w-3.5 h-3.5" />
-              <span>LANGKAH 1 DARI 17</span>
+              <span>LANGKAH 1 DARI 18</span>
             </div>
             <h2 className="text-2xl font-display font-bold text-slate-900">
               {signedIn ? `Halo, ${session.profile?.name}` : showAuth ? 'Masuk ke Akun Siswa' : 'Identitas Peserta Didik & Kelompok'}
@@ -437,7 +437,7 @@ export const Screen01Cover: React.FC = () => {
             7 Pilar Pembelajaran Interaktif STEM
           </h2>
           <p className="text-sm text-slate-600">
-            Alur pembelajaran terstruktur 17 layar yang memadukan teori fisika kuantitatif dengan tahapan Engineering Design Process.
+            Alur pembelajaran terstruktur 18 layar yang memadukan teori fisika kuantitatif dengan tahapan Engineering Design Process.
           </p>
         </div>
 
@@ -518,12 +518,12 @@ export const Screen01Cover: React.FC = () => {
         <div className="space-y-2 p-5 rounded-xl bg-white border border-slate-200">
           <div className="flex items-center justify-between text-xs font-bold">
             <span className="text-slate-700">Progres Keseluruhan E-Modul</span>
-            <span className="font-mono text-brand-700">{state.visitedScreens.length} / 17 Layar ({Math.round((state.visitedScreens.length / 17) * 100)}%)</span>
+            <span className="font-mono text-brand-700">{state.visitedScreens.length} / 18 Layar ({Math.round((state.visitedScreens.length / 18) * 100)}%)</span>
           </div>
           <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
             <div
               className="h-full bg-brand-600 rounded-full transition-all duration-500"
-              style={{ width: `${Math.max(8, (state.visitedScreens.length / 17) * 100)}%` }}
+              style={{ width: `${Math.max(8, (state.visitedScreens.length / 18) * 100)}%` }}
             />
           </div>
         </div>
@@ -556,7 +556,7 @@ export const Screen01Cover: React.FC = () => {
             </div>
             <div>
               <div className="text-xs font-bold text-slate-900">Insinyur EDP</div>
-              <div className="text-[10px] text-emerald-700 font-bold">Screen 13 • Buka</div>
+              <div className="text-[10px] text-emerald-700 font-bold">Screen 14 • Buka</div>
             </div>
           </div>
 
@@ -566,7 +566,7 @@ export const Screen01Cover: React.FC = () => {
             </div>
             <div>
               <div className="text-xs font-bold text-slate-900">Portofolio STEM</div>
-              <div className="text-[10px] text-emerald-700 font-bold">Screen 17 • Buka</div>
+              <div className="text-[10px] text-emerald-700 font-bold">Screen 18 • Buka</div>
             </div>
           </div>
         </div>

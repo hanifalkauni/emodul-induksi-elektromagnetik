@@ -30,18 +30,148 @@ export const Screen07HukumFaraday: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="card p-6 sm:p-8 space-y-6">
-        <div className="space-y-2">
-          <div className="badge inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-50 border-brand-200 text-brand-700 text-xs font-bold font-mono">
-            <Zap className="w-4 h-4 text-brand-700" />
-            <span>EKSPLORASI KONSEP • HUKUM FARADAY</span>
+        <div className="space-y-6">
+          <div className="space-y-2 border-b border-slate-200 pb-5">
+            <div className="badge inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-50 border-brand-200 text-brand-700 text-xs font-bold font-mono">
+              <Zap className="w-4 h-4 text-brand-700" aria-hidden="true" />
+              <span>EKSPLORASI KONSEP • HUKUM FARADAY</span>
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-display font-bold text-slate-900">
+              GGL Induksi &amp; Hukum Faraday
+            </h1>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-display font-bold text-slate-900">
-            Hukum Faraday
-          </h1>
-          <p className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl">
-            Hukum Faraday menjelaskan bahwa perubahan fluks magnetik yang menembus kumparan dapat menghasilkan{' '}
-            <strong className="text-brand-700 font-bold">Gaya Gerak Listrik (GGL) induksi</strong>. Semakin cepat perubahan fluks magnetik, semakin besar GGL induksi yang dihasilkan.
-          </p>
+
+          {/* Sub-bagian: Gaya Gerak Listrik Induksi (GGL) */}
+          <section className="space-y-4">
+            <div className="space-y-1">
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900">
+                Gaya Gerak Listrik Induksi (GGL)
+              </h2>
+              <h3 className="text-base sm:text-lg font-display font-semibold text-brand-700">
+                Apa yang Membuat Air dan Listrik Dapat Mengalir?
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <figure className="space-y-1.5">
+                <img
+                  src="/media/ggl-pompa.jpeg"
+                  alt="Air keluar dari pompa melalui pipa menuju penampungan"
+                  className="w-full h-48 object-cover rounded-lg border border-slate-200"
+                />
+                <figcaption className="text-xs text-slate-600 font-medium">
+                  Gambar 4. Air keluar dari pompa melalui pipa
+                </figcaption>
+              </figure>
+              <figure className="space-y-1.5">
+                <img
+                  src="/media/ggl-baterai.jpeg"
+                  alt="Rangkaian baterai, sakelar, dan lampu yang menyala karena arus listrik"
+                  className="w-full h-48 object-cover rounded-lg border border-slate-200"
+                />
+                <figcaption className="text-xs text-slate-600 font-medium">
+                  Gambar 5. Lampu menyala karena ada arus listrik
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl space-y-3">
+              <p>
+                Pernahkah kalian melihat pompa air? Ketika pompa dioperasikan, air dapat mengalir melalui pipa menuju tempat penampungan. Namun, apa yang membuat air tersebut dapat bergerak?
+              </p>
+              <p>
+                Pompa memberikan energi kepada air sehingga air dapat mengalir. Tanpa adanya pompa atau sumber energi yang menghasilkan perbedaan tekanan, air tidak akan mengalir secara terus-menerus melalui sistem tersebut.
+              </p>
+              <p>Sekarang, perhatikan fenomena yang berbeda.</p>
+              <p>
+                Ketika sebuah baterai dihubungkan dengan lampu melalui kabel dan sakelar, lampu dapat menyala saat sakelar ditutup. Baterai memberikan energi kepada muatan listrik sehingga muatan dapat bergerak melalui rangkaian dan menghasilkan arus listrik.
+              </p>
+              <p>
+                Kedua fenomena tersebut memiliki kesamaan. Air membutuhkan sumber energi agar dapat mengalir, demikian pula muatan listrik membutuhkan sumber energi agar dapat bergerak dalam rangkaian. Kemampuan sumber listrik memberikan energi kepada setiap satuan muatan disebut <strong className="text-brand-700">Gaya Gerak Listrik (GGL)</strong>.
+              </p>
+            </div>
+
+            <div className="max-w-xl space-y-3 rounded-xl bg-slate-50 border border-slate-200 p-5">
+              <div className="py-4 px-4 rounded-xl bg-white border border-slate-200 text-center font-mono text-2xl font-bold text-brand-700">
+                ε = W / q
+              </div>
+              <div className="text-xs sm:text-sm font-medium text-slate-700 space-y-1">
+                <p className="font-bold text-slate-900">Keterangan:</p>
+                <ul className="list-disc pl-5 space-y-0.5">
+                  <li><strong className="font-mono text-slate-900">ε</strong> = GGL (volt)</li>
+                  <li><strong className="font-mono text-slate-900">W</strong> = energi yang diberikan sumber (joule)</li>
+                  <li><strong className="font-mono text-slate-900">q</strong> = muatan listrik (coulomb)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl space-y-3">
+              <p>
+                Sebagai contoh, baterai dengan GGL 9 volt secara ideal memberikan energi sebesar 9 joule kepada setiap 1 coulomb muatan listrik.
+              </p>
+              <p>
+                Menariknya, sumber GGL tidak hanya berasal dari baterai. Generator juga dapat menghasilkan GGL melalui proses induksi elektromagnetik.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-xl bg-brand-50 border border-brand-200 space-y-1.5 max-w-3xl">
+              <p className="text-sm sm:text-base font-display font-bold text-brand-900">
+                Bagaimana sebuah magnet yang digerakkan di dekat kumparan dapat menghasilkan GGL, padahal tidak ada baterai yang dihubungkan ke kumparan?
+              </p>
+              <p className="text-sm font-medium text-slate-700">
+                Pertanyaan inilah yang akan membawa kalian mempelajari GGL induksi dan selanjutnya memahami Hukum Faraday.
+              </p>
+            </div>
+          </section>
+
+          {/* Sub-bagian: Hukum Faraday */}
+          <section className="space-y-4 pt-2 border-t border-slate-200">
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900">
+              Hukum Faraday
+            </h2>
+            <p className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl">
+              Pada fenomena sebelumnya, kita telah mengetahui bahwa baterai dapat memberikan energi kepada muatan listrik sehingga menghasilkan arus listrik dalam suatu rangkaian. Namun, ternyata baterai bukan satu-satunya sumber GGL.
+            </p>
+
+            <figure className="space-y-1.5 max-w-3xl">
+              <img
+                src="/media/faraday-senter.jpeg"
+                alt="Senter engkol dengan diagram bagian dalam: engkol, magnet berputar, kumparan, dan LED"
+                className="w-full max-h-80 object-contain rounded-lg border border-slate-200 bg-white"
+              />
+              <figcaption className="text-xs text-slate-600 font-medium">
+                Gambar 6. Senter Engkol
+              </figcaption>
+            </figure>
+
+            <div className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl space-y-3">
+              <p>
+                Melalui senter engkol, kita dapat melihat bahwa energi listrik juga dapat dihasilkan dari energi mekanik. Ketika engkol diputar, generator di dalam senter bekerja menghasilkan GGL induksi sehingga lampu dapat menyala. Hal ini menunjukkan bahwa perubahan medan magnet yang menembus kumparan dapat menghasilkan GGL. Perubahan tersebut berkaitan dengan perubahan fluks magnetik terhadap waktu.
+              </p>
+              <div className="space-y-1.5">
+                <p className="font-bold text-slate-900">Pertanyaan berikutnya adalah:</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Apakah besar GGL induksi selalu sama?</li>
+                  <li>Apa yang menentukan besar GGL yang dihasilkan?</li>
+                  <li>Apakah semakin cepat perubahan fluks magnetik akan menghasilkan GGL yang semakin besar?</li>
+                </ul>
+              </div>
+              <p>
+                Untuk menjawab pertanyaan tersebut, Michael Faraday menemukan hubungan antara perubahan fluks magnetik dan GGL induksi yang kemudian dikenal sebagai <strong className="text-brand-700">Hukum Faraday</strong>.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-xl bg-brand-50 border border-brand-200 max-w-3xl">
+              <p className="text-sm font-medium text-slate-800 leading-relaxed">
+                <strong className="text-brand-900">GGL induksi</strong> adalah beda potensial yang timbul ketika fluks magnetik yang melingkupi rangkaian berubah. Jika rangkaian tertutup dan memiliki hambatan, GGL dapat mendorong arus induksi.
+              </p>
+            </div>
+
+            <p className="text-sm font-medium text-slate-700 leading-relaxed max-w-3xl">
+              Hukum Faraday menjelaskan bahwa perubahan fluks magnetik yang menembus kumparan dapat menghasilkan{' '}
+              <strong className="text-brand-700 font-bold">Gaya Gerak Listrik (GGL) induksi</strong>. Semakin cepat perubahan fluks magnetik, semakin besar GGL induksi yang dihasilkan.
+            </p>
+          </section>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
