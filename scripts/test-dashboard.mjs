@@ -1,8 +1,11 @@
 // Uji unit fungsi dashboard guru (src/staff/dashboardData.ts). Tanpa jaringan.
 //   node scripts/test-dashboard.mjs
+import * as XLSX from 'xlsx';
 import {
-  registrationSpike, csvCell, toCsv, progressCsv, answersCsv, safeHttpUrl, escapeHtml, studentStatus, screenLabel, presentationPoint,
+  registrationSpike, csvCell, toCsv, progressCsv, answersCsv, excelCell, progressSheet, answersSheet,
+  safeHttpUrl, escapeHtml, studentStatus, screenLabel, presentationPoint,
 } from '../src/staff/dashboardData.ts';
+import { buildXlsxBytes } from '../src/staff/exportXlsx.ts';
 const results = [];
 const ok = (name, cond, detail = '') => {
   results.push(cond);
@@ -50,6 +53,26 @@ ok('CSV jawaban: kolom hipotesis dan pemantik', r1[col('Hipotesis awal')] === 'M
 ok('CSV jawaban: skor 0 dianggap kosong', r1[col('Kreativitas: Banyak ide')] === '3' && r1[col('Kreativitas: Solusi baru')] === '');
 ok('CSV jawaban: isian kelompok ikut', r1[col('Kelompok: Ide final')] === 'Ide final' && r1[col('Kelompok: Berhasil (V1)')] === 'Sebagian');
 ok('CSV jawaban: siswa tanpa kelompok/data tetap ada barisnya', Boolean(r2) && r2[col('Kelompok: Ide final')] === '');
+
+// --- XLSX
+ok('excelCell menetralkan rumus tapi membiarkan angka', excelCell('=SUM(A1)') === "'=SUM(A1)" && excelCell('+1') === "'+1" && excelCell(65) === 65 && excelCell(null) === '');
+const rowsWithSchool = rows.map((r) => ({ ...r, school_id: 'sch1' }));
+const psClass = progressSheet(rows, { className: 'XII 1', now: NOW });
+ok('progressSheet per kelas: tanpa kolom Sekolah, progres angka', psClass.header[0] === 'Kelas' && psClass.rows[0][4] === 47);
+const psAll = progressSheet(rowsWithSchool, { includeSchool: true, schoolNames: { sch1: 'SMAN 1' }, classNames: { c: 'XII 1' }, now: NOW });
+ok('progressSheet semua sekolah: kolom Sekolah terisi', psAll.header[0] === 'Sekolah' && psAll.rows[0][0] === 'SMAN 1' && psAll.rows[0][1] === 'XII 1');
+const asAll = answersSheet(rowsWithSchool,
+  { s1: { initialHypothesis: '=EVIL()', guidingAnswers: { 0: 'jawab 1' }, creativityScores: { manyIdeas: 4, newSolution: 0 } } },
+  { g1: { finalSelectedIdea: 'Ide final' } },
+  { includeSchool: true, schoolNames: { sch1: 'SMAN 1' }, classNames: { c: 'XII 1' } });
+const aCol = (name) => asAll.header.indexOf(name);
+ok('answersSheet: sanitasi rumus dan skor angka', asAll.rows[0][aCol('Sekolah')] === 'SMAN 1' && asAll.rows[0][aCol('Hipotesis awal')] === "'=EVIL()" && asAll.rows[0][aCol('Kreativitas: Banyak ide')] === 4 && asAll.rows[0][aCol('Kreativitas: Solusi baru')] === '');
+const buf = await buildXlsxBytes([psAll, asAll]);
+const wb = XLSX.read(buf, { type: 'array' });
+const wsP = XLSX.utils.sheet_to_json(wb.Sheets['Progres'], { header: 1 });
+const wsA = XLSX.utils.sheet_to_json(wb.Sheets['Jawaban'], { header: 1 });
+ok('buildXlsxBytes: dua sheet valid dan terbaca ulang',
+  wb.SheetNames.join(',') === 'Progres,Jawaban' && wsP[0][0] === 'Sekolah' && wsP[1][5] === 47 && wsA[1][aCol('Hipotesis awal')] === "'=EVIL()");
 
 // --- lain-lain
 ok('safeHttpUrl menerima https', safeHttpUrl(' https://drive.google.com/x ') === 'https://drive.google.com/x');

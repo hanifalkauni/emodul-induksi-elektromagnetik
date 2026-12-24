@@ -2,6 +2,7 @@
 
 export interface ProgressRow {
   student_id: string;
+  school_id?: string;
   class_id: string | null;
   group_id: string | null;
   group_name: string | null;
@@ -191,6 +192,102 @@ export function answersCsv(
       ...GROUP_ANSWERS.map(([k]) => text(g[k])),
     ];
   }));
+}
+
+export interface SheetData {
+  name: string;
+  header: string[];
+  rows: (string | number)[][];
+}
+
+export interface SheetOptions {
+  className?: string;
+  schoolNames?: Record<string, string>;
+  classNames?: Record<string, string>;
+  includeSchool?: boolean;
+  now?: number;
+}
+
+export function excelCell(v: unknown): string | number {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  const s = text(v).replace(/\r\n?/g, '\n');
+  return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+}
+
+export function progressSheet(rows: ProgressRow[], opts: SheetOptions = {}): SheetData {
+  const { className = '', schoolNames = {}, classNames = {}, includeSchool = false, now = Date.now() } = opts;
+  const header = [
+    ...(includeSchool ? ['Sekolah'] : []),
+    'Kelas', 'Nama', 'NIS', 'Kelompok', 'Progres (%)', 'Layar terakhir', 'Layar dikunjungi', 'Masuk terakhir', 'Terakhir menyimpan', 'Status', 'Terdaftar',
+  ];
+  return {
+    name: 'Progres',
+    header,
+    rows: rows.map((r) => {
+      const cls = (r.class_id && classNames[r.class_id]) || className;
+      const school = (r.school_id && schoolNames[r.school_id]) || '';
+      return [
+        ...(includeSchool ? [excelCell(school)] : []),
+        excelCell(cls),
+        excelCell(r.student_name),
+        excelCell(r.nis),
+        excelCell(r.group_name ?? ''),
+        r.completion_percent,
+        excelCell(screenLabel(r.current_screen)),
+        excelCell(`${r.visited_count}/18`),
+        excelCell(fmt(r.last_login_at)),
+        excelCell(fmt(r.state_updated_at)),
+        excelCell(studentStatus(r, now).text),
+        excelCell(fmt(r.created_at)),
+      ];
+    }),
+  };
+}
+
+export function answersSheet(
+  rows: ProgressRow[],
+  personal: Record<string, Dict>,
+  group: Record<string, Dict>,
+  opts: SheetOptions = {},
+): SheetData {
+  const { className = '', schoolNames = {}, classNames = {}, includeSchool = false } = opts;
+  const header = [
+    ...(includeSchool ? ['Sekolah'] : []),
+    'Kelas', 'Nama', 'NIS', 'Kelompok',
+    ...PERSONAL_ANSWERS.slice(0, 1).map(([, l]) => l),
+    ...GUIDING_QUESTIONS.map((_, i) => `Pertanyaan pemantik ${i + 1}`),
+    ...PERSONAL_ANSWERS.slice(1).map(([, l]) => l),
+    ...CREATIVITY_ITEMS.map(([, l]) => `Kreativitas: ${l}`),
+    ...COLLABORATION_ITEMS.map(([, l]) => `Kolaborasi: ${l}`),
+    ...GROUP_ANSWERS.map(([, l]) => `Kelompok: ${l}`),
+  ];
+  return {
+    name: 'Jawaban',
+    header,
+    rows: rows.map((r) => {
+      const p = personal[r.student_id] ?? {};
+      const g = (r.group_id && group[r.group_id]) || {};
+      const guiding = (p.guidingAnswers as Dict | undefined) ?? {};
+      const cs = (p.creativityScores as Dict | undefined) ?? {};
+      const cl = (p.collaborationScores as Dict | undefined) ?? {};
+      const score = (v: unknown): string | number => (typeof v === 'number' && v > 0 ? v : '');
+      const cls = (r.class_id && classNames[r.class_id]) || className;
+      const school = (r.school_id && schoolNames[r.school_id]) || '';
+      return [
+        ...(includeSchool ? [excelCell(school)] : []),
+        excelCell(cls),
+        excelCell(r.student_name),
+        excelCell(r.nis),
+        excelCell(r.group_name ?? ''),
+        excelCell(p.initialHypothesis),
+        ...GUIDING_QUESTIONS.map((_, i) => excelCell(guiding[i] ?? guiding[String(i)])),
+        ...PERSONAL_ANSWERS.slice(1).map(([k]) => excelCell(p[k])),
+        ...CREATIVITY_ITEMS.map(([k]) => score(cs[k])),
+        ...COLLABORATION_ITEMS.map(([k]) => score(cl[k])),
+        ...GROUP_ANSWERS.map(([k]) => excelCell(g[k])),
+      ];
+    }),
+  };
 }
 
 /** Tautan isian siswa hanya dipakai bila http(s); selain itu (mis. javascript:) dibuang. */

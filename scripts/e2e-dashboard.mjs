@@ -149,20 +149,18 @@ async function main() {
       return bad === 0 && (await tp.evaluate(() => window.__xss)) === undefined;
     });
 
-    // ------------------------------------------------------------ CSV
+    // ------------------------------------------------------------ XLSX
     const grab = async (label) => {
       const [dl] = await Promise.all([tp.waitForEvent('download', { timeout: 15000 }), tp.getByRole('button', { name: label }).click()]);
-      return { name: dl.suggestedFilename(), body: await readFile(await dl.path(), 'utf8') };
+      return { name: dl.suggestedFilename(), body: await readFile(await dl.path()) };
     };
-    await check('Unduh progres (CSV): semua siswa, pemisah titik koma', async () => {
-      const { name, body } = await grab('Unduh progres (CSV)');
-      const lines = body.replace('\uFEFF', '').trim().split('\r\n');
-      const ani = lines.find((l) => l.includes('Ani Dash')) ?? '';
-      return name.startsWith('progres-') && name.endsWith('.csv') && lines.length === 32 && ani.split(';').includes('65') ? name : `!${name} ${lines.length} baris`;
+    await check('Unduh progres (XLSX): semua siswa', async () => {
+      const { name, body } = await grab('Unduh progres (XLSX)');
+      return name.startsWith('progres-') && name.endsWith('.xlsx') && body.length > 1000 ? name : `!${name} ${body.length}B`;
     });
-    await check('Unduh jawaban (CSV): jawaban pribadi dan isian kelompok', async () => {
-      const { name, body } = await grab('Unduh jawaban (CSV)');
-      return body.includes('Muncul arus') && body.includes('Rotor ganda') && body.includes('Hipotesis awal') ? name : '!isi kurang';
+    await check('Unduh jawaban (XLSX): jawaban pribadi dan isian kelompok', async () => {
+      const { name, body } = await grab('Unduh jawaban (XLSX)');
+      return name.startsWith('jawaban-') && name.endsWith('.xlsx') && body.length > 1000 ? name : `!${name} ${body.length}B`;
     });
 
     // ------------------------------------------------------------ kartu login

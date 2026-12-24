@@ -10,28 +10,19 @@ import { StudentManager } from './StudentManager';
 import { openLoginCards } from './printLoginCards';
 import {
   COLLABORATION_ITEMS, CREATIVITY_ITEMS, GROUP_ANSWERS, GUIDING_QUESTIONS, MIN_IDEAS_PER_MEMBER, PERSONAL_ANSWERS,
-  PRESENTATION_POINTS, answersCsv, fileSlug, presentationPoint, progressCsv, registrationSpike, safeHttpUrl, screenLabel, studentStatus,
+  PRESENTATION_POINTS, answersSheet, fileSlug, presentationPoint, progressSheet, registrationSpike, safeHttpUrl, screenLabel, studentStatus,
   text, type Dict, type GroupSummary, type ProgressRow,
 } from './dashboardData';
+import { downloadXlsx } from './exportXlsx';
 
 const BUCKET = 'emodul-uploads';
 
 interface ClassInfo { id: string; name: string; join_code: string }
 type Tab = 'progress' | 'groups' | 'manage';
 
-function download(name: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 const today = () => new Date().toISOString().slice(0, 10);
 
-const STATUS_CLS: Record<string, string> = {
+export const STATUS_CLS: Record<string, string> = {
   active: 'bg-emerald-50 text-emerald-800', locked: 'bg-rose-50 text-rose-700', pin: 'bg-amber-50 text-amber-800', disabled: 'bg-slate-100 text-slate-700',
 };
 
@@ -41,6 +32,7 @@ export const ClassDashboard: React.FC<{ klass: ClassInfo; schoolName: string; sc
   const [groups, setGroups] = useState<GroupSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [exportingProgress, setExportingProgress] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [student, setStudent] = useState<ProgressRow | null>(null);
   const [group, setGroup] = useState<GroupSummary | null>(null);
@@ -76,7 +68,17 @@ export const ClassDashboard: React.FC<{ klass: ClassInfo; schoolName: string; sc
     };
   }, [rows]);
 
-  const exportProgress = () => download(`progres-${fileSlug(klass.name)}-${today()}.csv`, progressCsv(rows, klass.name));
+  const exportProgress = async () => {
+    setExportingProgress(true);
+    setError('');
+    try {
+      await downloadXlsx(`progres-${fileSlug(klass.name)}-${today()}.xlsx`, [progressSheet(rows, { className: klass.name })]);
+    } catch {
+      setError('Gagal menyiapkan berkas Excel progres. Coba lagi.');
+    } finally {
+      setExportingProgress(false);
+    }
+  };
 
   const exportAnswers = async () => {
     if (!staffClient) return;
@@ -97,7 +99,7 @@ export const ClassDashboard: React.FC<{ klass: ClassInfo; schoolName: string; sc
       }
       const groupData: Record<string, Dict> = {};
       for (const g of (gs.data ?? []) as { group_id: string; data: Dict }[]) groupData[g.group_id] = g.data ?? {};
-      download(`jawaban-${fileSlug(klass.name)}-${today()}.csv`, answersCsv(rows, klass.name, personal, groupData));
+      await downloadXlsx(`jawaban-${fileSlug(klass.name)}-${today()}.xlsx`, [answersSheet(rows, personal, groupData, { className: klass.name })]);
     } catch {
       setError('Gagal menyiapkan rekap jawaban. Coba lagi.');
     } finally {
@@ -153,11 +155,11 @@ export const ClassDashboard: React.FC<{ klass: ClassInfo; schoolName: string; sc
           {tabBtn('manage', 'Kelola Siswa')}
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <button type="button" onClick={exportProgress} disabled={!rows.length} className="btn btn-secondary px-3 min-h-0 h-9 text-xs">
-            <Download className="w-3.5 h-3.5" aria-hidden="true" /> Unduh progres (CSV)
+          <button type="button" onClick={() => void exportProgress()} disabled={!rows.length || exportingProgress} className="btn btn-secondary px-3 min-h-0 h-9 text-xs">
+            {exportingProgress ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Download className="w-3.5 h-3.5" aria-hidden="true" />} Unduh progres (XLSX)
           </button>
           <button type="button" onClick={() => void exportAnswers()} disabled={!rows.length || exporting} className="btn btn-secondary px-3 min-h-0 h-9 text-xs">
-            {exporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Download className="w-3.5 h-3.5" aria-hidden="true" />} Unduh jawaban (CSV)
+            {exporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Download className="w-3.5 h-3.5" aria-hidden="true" />} Unduh jawaban (XLSX)
           </button>
           <button type="button" onClick={printCards} className="btn btn-secondary px-3 min-h-0 h-9 text-xs">
             <Printer className="w-3.5 h-3.5" aria-hidden="true" /> Cetak kartu login
@@ -255,7 +257,7 @@ const DESIGN_CLS: Record<string, string> = {
   Ya: 'bg-emerald-50 text-emerald-800', Sebagian: 'bg-amber-50 text-amber-800', Belum: 'bg-rose-50 text-rose-700',
 };
 
-const GroupCard: React.FC<{ g: GroupSummary; onOpen: () => void }> = ({ g, onOpen }) => (
+export const GroupCard: React.FC<{ g: GroupSummary; onOpen: () => void }> = ({ g, onOpen }) => (
   <article className="p-4 rounded-xl border border-slate-200 space-y-3" aria-label={`Kelompok ${g.name}`}>
     <div className="flex items-start justify-between gap-2">
       <div>
@@ -309,7 +311,7 @@ const Scores: React.FC<{ title: string; items: readonly (readonly [string, strin
   </div>
 );
 
-const StudentAnswers: React.FC<{ row: ProgressRow; onClose: () => void }> = ({ row, onClose }) => {
+export const StudentAnswers: React.FC<{ row: ProgressRow; onClose: () => void }> = ({ row, onClose }) => {
   const [data, setData] = useState<Dict | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -360,7 +362,7 @@ const FILE_REFS = [
   ['designSketchFile', 'Sketsa desain'], ['processPhotoFile', 'Foto proses'], ['prototypePhotoFile', 'Foto prototipe'],
 ] as const;
 
-const GroupDetail: React.FC<{ g: GroupSummary; onClose: () => void }> = ({ g, onClose }) => {
+export const GroupDetail: React.FC<{ g: GroupSummary; onClose: () => void }> = ({ g, onClose }) => {
   const [d, setD] = useState<GroupDetailData | null>(null);
   const [failed, setFailed] = useState(false);
   const [reportUrl, setReportUrl] = useState<string | null>(null);
