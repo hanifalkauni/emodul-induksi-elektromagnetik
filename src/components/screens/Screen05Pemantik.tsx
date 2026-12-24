@@ -10,7 +10,7 @@ const GUIDING_QUESTIONS = [
 ];
 
 const VIDEO_SLOTS = [
-  { key: 'dinamo', title: 'Dinamo Sepeda', url: '' },
+  { key: 'dinamo', title: 'Dinamo Sepeda', url: 'https://drive.google.com/file/d/1_7D1Fk89QTn0PVD0kj2mCAEAK9HcsQOu/preview' },
   { key: 'genset', title: 'Genset', url: '' },
   { key: 'plta', title: 'PLTA', url: '' },
 ];
@@ -135,6 +135,7 @@ export const Screen05Pemantik: React.FC = () => {
                     src={v.url}
                     title={`Video ${v.title}`}
                     className="w-full aspect-video rounded-lg border border-slate-200"
+                    allow="autoplay"
                     allowFullScreen
                   />
                 ) : (
