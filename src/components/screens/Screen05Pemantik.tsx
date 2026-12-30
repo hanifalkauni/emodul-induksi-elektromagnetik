@@ -11,8 +11,8 @@ const GUIDING_QUESTIONS = [
 
 const VIDEO_SLOTS = [
   { key: 'dinamo', title: 'Dinamo Sepeda', url: 'https://drive.google.com/file/d/1_7D1Fk89QTn0PVD0kj2mCAEAK9HcsQOu/preview' },
-  { key: 'genset', title: 'Genset', url: '' },
-  { key: 'plta', title: 'PLTA', url: '' },
+  { key: 'genset', title: 'Genset', url: 'https://drive.google.com/file/d/1I5xZ2FOtoccxkzkjo6JPftLXFZPg08JP/preview' },
+  { key: 'plta', title: 'PLTA', url: 'https://drive.google.com/file/d/12U8N7ZbA8hExirRec7Tyn0w4nyoI0oPi/preview' },
 ];
 
 export const Screen05Pemantik: React.FC = () => {
@@ -62,6 +62,7 @@ export const Screen05Pemantik: React.FC = () => {
                   <iframe
                     src={v.url}
                     title={`Video ${v.title}`}
+                    loading="lazy"
                     className="w-full aspect-video rounded-lg border border-slate-200"
                     allow="autoplay"
                     allowFullScreen
