@@ -373,7 +373,7 @@ const TABS: { id: Tab; label: string; icon: React.ComponentType<{ className?: st
   { id: 'invites', label: 'Kode Aktivasi', icon: KeyRound },
   { id: 'schools', label: 'Sekolah', icon: School },
   { id: 'teachers', label: 'Guru', icon: Users },
-  { id: 'results', label: 'Hasil Siswa', icon: BarChart3 },
+  { id: 'results', label: 'Kelas & Hasil', icon: BarChart3 },
   { id: 'students', label: 'Bantuan Siswa', icon: LifeBuoy },
   { id: 'ops', label: 'Status Layanan', icon: Activity },
 ];

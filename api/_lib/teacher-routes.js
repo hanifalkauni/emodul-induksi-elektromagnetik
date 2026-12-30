@@ -5,7 +5,7 @@ import { HttpError, json, readJson, clientIp, str } from './http.js';
 import { admin } from './supabase.js';
 import { normalizeNis, isValidNis, hashPin, genTempPin, genCode, normalizeInviteCode, isValidInviteCode, inviteHash, previousInviteHash, hmacKey } from './pin.js';
 import { rateLimit, logEvent } from './guards.js';
-import { currentStaffUser, requireStaff, loadStudentForStaff, loadClassForStaff } from './staff.js';
+import { currentStaffUser, requireStaff, loadStudentForStaff, loadClassForStaff, isUuid, assertSchoolAccess } from './staff.js';
 
 const BAN_FOREVER = '876000h'; // ~100 tahun: memblokir refresh token akun yang dinonaktifkan
 
@@ -217,6 +217,31 @@ async function deleteStudent(request) {
   return json(200, { ok: true });
 }
 
+async function createClass(request) {
+  const staff = await requireStaff(request);
+  const body = await readJson(request);
+  let schoolId;
+  if (staff.isAdmin) {
+    if (!isUuid(body.schoolId)) throw new HttpError(400, 'invalid_school', 'Pilih sekolah terlebih dahulu.');
+    const { data: sch, error: sErr } = await admin().from('schools').select('id').eq('id', body.schoolId).maybeSingle();
+    if (sErr) throw sErr;
+    if (!sch) throw new HttpError(404, 'not_found', 'Sekolah tidak ditemukan.');
+    schoolId = body.schoolId;
+  } else {
+    schoolId = body.schoolId || staff.profile.school_id;
+    assertSchoolAccess(staff, schoolId);
+  }
+  const name = cleanName(body.name, 80);
+  if (!name) throw new HttpError(400, 'invalid_name', 'Nama kelas wajib diisi.');
+  const { data, error } = await admin()
+    .from('classes')
+    .insert({ school_id: schoolId, teacher_id: staff.user.id, name })
+    .select('id, school_id, name, join_code, archived, created_at')
+    .single();
+  if (error) throw error;
+  return json(200, { class: data });
+}
+
 async function rotateJoinCode(request) {
   const staff = await requireStaff(request);
   const body = await readJson(request);
@@ -242,5 +267,6 @@ export const teacherRoutes = {
   'teacher/update-student': { POST: updateStudent },
   'teacher/set-student-status': { POST: setStudentStatus },
   'teacher/delete-student': { POST: deleteStudent },
+  'teacher/create-class': { POST: createClass },
   'teacher/rotate-join-code': { POST: rotateJoinCode },
 };

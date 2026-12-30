@@ -87,7 +87,7 @@ const ActivationCard: React.FC<{ email: string; onActivated: () => Promise<void>
 
 interface ClassRow { id: string; name: string; join_code: string; created_at: string }
 
-const TeacherDashboard: React.FC<{ schoolId: string; schoolName: string; schoolCode: string; userId: string }> = ({ schoolId, schoolName, schoolCode, userId }) => {
+const TeacherDashboard: React.FC<{ schoolId: string; schoolName: string; schoolCode: string }> = ({ schoolId, schoolName, schoolCode }) => {
   const [classes, setClasses] = useState<ClassRow[]>([]);
   const [selected, setSelected] = useState<string>('');
   const [newName, setNewName] = useState('');
@@ -115,16 +115,16 @@ const TeacherDashboard: React.FC<{ schoolId: string; schoolName: string; schoolC
     if (!name) return;
     setBusy(true);
     setError('');
-    const { data, error: err } = await staffClient!
-      .from('classes').insert({ school_id: schoolId, teacher_id: userId, name }).select('id').single();
-    setBusy(false);
-    if (err) {
-      setError('Gagal membuat kelas.');
-      return;
+    try {
+      const res = await staffApi<{ class: ClassRow }>('teacher/create-class', { schoolId, name });
+      setNewName('');
+      await load();
+      setSelected(res.class.id);
+    } catch (err) {
+      setError((err as Error).message || 'Gagal membuat kelas.');
+    } finally {
+      setBusy(false);
     }
-    setNewName('');
-    await load();
-    setSelected(data.id);
   };
 
   const rotate = async (klass: ClassRow) => {
@@ -218,6 +218,69 @@ const TeacherDashboard: React.FC<{ schoolId: string; schoolName: string; schoolC
   );
 };
 
+interface AdminSchoolRow { id: string; name: string; school_code: string; is_test: boolean }
+
+const AdminTeacherView: React.FC = () => {
+  const [schools, setSchools] = useState<AdminSchoolRow[]>([]);
+  const [selectedId, setSelectedId] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!staffClient) return;
+    staffClient
+      .from('schools')
+      .select('id, name, school_code, is_test')
+      .order('name')
+      .then(({ data, error: err }) => {
+        if (err) setError('Gagal memuat daftar sekolah.');
+        const list = (data ?? []) as AdminSchoolRow[];
+        setSchools(list);
+        setSelectedId((cur) => (cur && list.some((s) => s.id === cur) ? cur : list[0]?.id ?? ''));
+        setLoading(false);
+      });
+  }, []);
+
+  const current = schools.find((s) => s.id === selectedId);
+
+  return (
+    <div className="space-y-4">
+      <section className="card p-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <label htmlFor="admin-teacher-school" className="block space-y-1 flex-1 max-w-md">
+          <span className="text-xs font-bold text-slate-700">Pilih sekolah (mode Admin)</span>
+          <select
+            id="admin-teacher-school"
+            value={selectedId}
+            onChange={(e) => setSelectedId(e.target.value)}
+            disabled={loading || !schools.length}
+            className="input w-full px-3 py-2 text-sm"
+          >
+            {schools.map((s) => (
+              <option key={s.id} value={s.id}>{s.name}{s.is_test ? ' (uji)' : ''}</option>
+            ))}
+          </select>
+        </label>
+        <a href="/admin" className="btn btn-secondary px-4 min-h-0 h-[40px] text-xs">
+          Buka Panel Admin
+        </a>
+      </section>
+      {error && <Notice tone="error">{error}</Notice>}
+      {loading ? (
+        <p role="status" className="text-sm text-slate-600">Memuat sekolah...</p>
+      ) : current ? (
+        <TeacherDashboard
+          key={current.id}
+          schoolId={current.id}
+          schoolName={current.name}
+          schoolCode={current.school_code}
+        />
+      ) : (
+        <Notice>Belum ada sekolah terdaftar. Tambahkan sekolah di <a href="/admin" className="font-semibold text-brand-700 underline">Panel Admin</a>.</Notice>
+      )}
+    </div>
+  );
+};
+
 export default function TeacherApp() {
   const auth = useStaffAuth();
   const { status, session, me, error, refreshMe, signOut } = auth;
@@ -237,10 +300,10 @@ export default function TeacherApp() {
     body = <ActivationCard email={me.email} onActivated={refreshMe} onSignOut={() => void signOut()} />;
   } else if (me.profile.status !== 'active') {
     body = <Notice tone="error">Akun guru ini dinonaktifkan admin. Hubungi admin bila ini keliru.</Notice>;
-  } else if (me.profile.role === 'admin') {
-    body = <Notice>Akun ini adalah admin. <a href="/admin" className="font-semibold text-brand-700 underline">Buka panel admin</a>.</Notice>;
+  } else if (me.profile.role === 'admin' && session) {
+    body = <AdminTeacherView />;
   } else if (me.school && session) {
-    body = <TeacherDashboard schoolId={me.school.id} schoolName={me.school.name} schoolCode={me.school.school_code} userId={session.user.id} />;
+    body = <TeacherDashboard schoolId={me.school.id} schoolName={me.school.name} schoolCode={me.school.school_code} />;
   } else {
     body = <Notice tone="error">Data sekolah tidak ditemukan. Hubungi admin.</Notice>;
   }

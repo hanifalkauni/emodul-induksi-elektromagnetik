@@ -1,9 +1,9 @@
 // Tab Hasil Siswa di halaman /admin: melihat progres, jawaban pribadi, dan isian kelompok
 // lintas semua sekolah atau per sekolah/kelas, plus ekspor XLSX keseluruhan.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Download, Eye, Loader2, RefreshCw } from 'lucide-react';
-import { staffClient } from './staffClient';
-import { Notice, formatDateTime } from './StaffShell';
+import { Download, Eye, Loader2, Plus, RefreshCw, School, Users } from 'lucide-react';
+import { staffApi, staffClient } from './staffClient';
+import { CopyButton, Notice, formatDateTime } from './StaffShell';
 import { ClassDashboard, GroupCard, GroupDetail, STATUS_CLS, StudentAnswers } from './ClassDashboard';
 import {
   answersSheet, fileSlug, progressSheet, screenLabel, studentStatus,
@@ -42,6 +42,9 @@ export const AdminResultsTab: React.FC<{ schools: SchoolRow[] }> = ({ schools })
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [exporting, setExporting] = useState<'progress' | 'answers' | 'full' | null>(null);
+  const [newClassName, setNewClassName] = useState('');
+  const [creatingClass, setCreatingClass] = useState(false);
+  const [rotatingCode, setRotatingCode] = useState(false);
   const [student, setStudent] = useState<ProgressRow | null>(null);
   const [group, setGroup] = useState<GroupSummary | null>(null);
 
@@ -76,6 +79,7 @@ export const AdminResultsTab: React.FC<{ schools: SchoolRow[] }> = ({ schools })
 
   const selectedClass = classFilter !== 'all' ? classMap[classFilter] ?? null : null;
   const selectedClassSchool = selectedClass ? schoolMap[selectedClass.school_id] ?? null : null;
+  const activeSchool = schoolFilter !== 'all' ? schoolMap[schoolFilter] ?? null : selectedClassSchool;
 
   const loadClasses = useCallback(async () => {
     if (!staffClient) return;
@@ -178,6 +182,38 @@ export const AdminResultsTab: React.FC<{ schools: SchoolRow[] }> = ({ schools })
     return { personal, groupData };
   };
 
+  const createClass = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const name = newClassName.replace(/\s+/g, ' ').trim();
+    if (!activeSchool || !name) return;
+    setCreatingClass(true);
+    setError('');
+    try {
+      const res = await staffApi<{ class: ClassRow }>('teacher/create-class', { schoolId: activeSchool.id, name });
+      setNewClassName('');
+      await loadClasses();
+      setClassFilter(res.class.id);
+    } catch (err) {
+      setError((err as Error).message || 'Gagal membuat kelas.');
+    } finally {
+      setCreatingClass(false);
+    }
+  };
+
+  const rotateJoinCode = async (klass: ClassRow) => {
+    if (!window.confirm(`Ganti kode kelas ${klass.name}? Kode lama langsung tidak berlaku untuk pendaftaran baru. Siswa yang sudah terdaftar tidak terpengaruh.`)) return;
+    setRotatingCode(true);
+    setError('');
+    try {
+      await staffApi('teacher/rotate-join-code', { classId: klass.id });
+      await loadClasses();
+    } catch (err) {
+      setError((err as Error).message || 'Gagal mengganti kode kelas.');
+    } finally {
+      setRotatingCode(false);
+    }
+  };
+
   const handleExport = async (mode: 'progress' | 'answers' | 'full') => {
     if (!staffClient) return;
     setExporting(mode);
@@ -251,15 +287,68 @@ export const AdminResultsTab: React.FC<{ schools: SchoolRow[] }> = ({ schools })
 
         {error && <Notice tone="error">{error}</Notice>}
 
-        {selectedClass && selectedClassSchool ? (
-          <div className="pt-2 border-t border-slate-200 space-y-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-              <span className="font-semibold text-slate-900">{selectedClassSchool.name}</span>
-              <span>·</span>
-              <span className="font-semibold text-slate-900">{selectedClass.name}</span>
-              <span>·</span>
-              <span>Kode kelas <span className="font-mono font-semibold text-slate-900">{selectedClass.join_code}</span></span>
+        {activeSchool && (
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3 min-w-0">
+              <School className="w-5 h-5 text-brand-700 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-sm font-display font-bold text-slate-900 truncate">{activeSchool.name}</div>
+                <div className="text-xs text-slate-600">
+                  Kode Sekolah <span className="font-mono font-semibold text-slate-900">{activeSchool.school_code}</span> · dipakai siswa bila diminta saat masuk
+                </div>
+              </div>
+              <CopyButton value={activeSchool.school_code} label="Salin Kode Sekolah" />
             </div>
+            <form onSubmit={createClass} className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+              <input
+                value={newClassName}
+                onChange={(e) => setNewClassName(e.target.value.slice(0, 80))}
+                placeholder="Nama kelas baru (mis. XII MIPA 1)"
+                aria-label="Nama kelas baru"
+                className="input px-3 py-2 text-xs sm:text-sm min-w-[200px]"
+              />
+              <button
+                type="submit"
+                disabled={creatingClass || !newClassName.trim()}
+                className="btn btn-primary px-4 min-h-0 h-[38px] text-xs whitespace-nowrap"
+              >
+                {creatingClass ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+                Buat Kelas
+              </button>
+            </form>
+          </div>
+        )}
+
+        {selectedClass && selectedClassSchool ? (
+          <div className="pt-4 border-t border-slate-200 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+              <div className="space-y-0.5 min-w-0">
+                <div className="flex items-center gap-2">
+                  <Users className="w-5 h-5 text-brand-700 shrink-0" aria-hidden="true" />
+                  <h2 className="text-lg font-display font-bold text-slate-900 truncate">{selectedClass.name}</h2>
+                </div>
+                <p className="text-xs text-slate-600">{selectedClassSchool.name}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs text-slate-600">Kode kelas</span>
+                <span className="px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-lg font-bold tracking-widest text-slate-900">
+                  {selectedClass.join_code}
+                </span>
+                <CopyButton value={selectedClass.join_code} />
+                <button
+                  type="button"
+                  disabled={rotatingCode}
+                  onClick={() => void rotateJoinCode(selectedClass)}
+                  className="btn btn-secondary px-3 min-h-0 h-8 text-xs"
+                >
+                  {rotatingCode ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />}
+                  Ganti kode
+                </button>
+              </div>
+            </div>
+            <p className="text-xs text-slate-600">
+              Siswa mendaftar di halaman utama: pilih <strong>Daftar Baru</strong>, isi kode kelas di atas, NIS, nama, kelompok, dan PIN.
+            </p>
             <ClassDashboard
               key={selectedClass.id}
               klass={selectedClass}
