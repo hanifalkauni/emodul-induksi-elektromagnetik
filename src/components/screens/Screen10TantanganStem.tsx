@@ -1,6 +1,7 @@
 import React from 'react';
 import { Rocket, ShieldCheck, AlertCircle, CheckSquare, Square, ArrowRight } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 
 const CONSTRAINTS = [
   { id: 'magnet', text: 'Menggunakan magnet sebagai sumber medan magnetik' },
@@ -100,16 +101,18 @@ export const Screen10TantanganStem: React.FC = () => {
             })}
           </div>
 
-          <div className="flex justify-end pt-3">
-            <button
-              type="button"
-              onClick={nextScreen}
-              className="btn btn-primary px-6 py-3 text-xs sm:text-sm"
-            >
-              <span>Lanjut ke Papan Brainstorming Ide</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+          <SaveAnswersBar
+            extraAction={
+              <button
+                type="button"
+                onClick={nextScreen}
+                className="btn btn-primary px-6 py-2.5 text-xs sm:text-sm"
+              >
+                <span>Lanjut ke Papan Brainstorming Ide</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            }
+          />
         </div>
       </div>
     </div>

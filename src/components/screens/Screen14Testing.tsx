@@ -1,6 +1,7 @@
 import React from 'react';
 import { Activity, Plus, Trash2, CheckCircle2, AlertTriangle, XCircle } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 import { TestingRow } from '../../types/emodul';
 
 export const Screen14Testing: React.FC = () => {
@@ -166,6 +167,7 @@ export const Screen14Testing: React.FC = () => {
             />
           </div>
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

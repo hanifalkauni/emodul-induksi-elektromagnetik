@@ -202,6 +202,8 @@ interface ModulContextValue {
   completionPercent: number;
   /** Status sinkron ke server: 'local' bila tidak masuk akun. */
   syncStatus: SyncStatus;
+  /** Simpan segera ke perangkat dan sinkron ke server bila sedang masuk akun. */
+  saveNow: () => Promise<'saved' | 'local' | 'error'>;
   /** Keluar akun: hapus data lokal milik siswa ini lalu akhiri sesi (spec 6.1 no. 1). */
   signOutAndClear: () => Promise<void>;
   /** true bila ada foto/sketsa yang hanya tersimpan di perangkat ini (mode lokal, atau belum terunggah). */
@@ -308,13 +310,13 @@ export const ModulProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  const pushNow = useCallback(async () => {
+  const pushNow = useCallback(async (): Promise<boolean> => {
     const client = studentClient;
     const uid = readyForUser.current;
-    if (!client || !uid) return;
+    if (!client || !uid) return true;
     if (inFlight.current) {
       pushAgain.current = true;
-      return;
+      return true;
     }
     inFlight.current = true;
     setSyncStatus('saving');
@@ -342,12 +344,14 @@ export const ModulProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       retryDelay.current = 2000;
       setSyncStatus(meta.dirty ? 'saving' : 'saved');
+      return true;
     } catch (err) {
       console.warn('Sinkron gagal, akan dicoba lagi:', (err as Error)?.message);
       setSyncStatus(navigator.onLine ? 'error' : 'offline');
       clearPushTimer();
       pushTimer.current = window.setTimeout(() => void pushNow(), retryDelay.current);
       retryDelay.current = Math.min(MAX_RETRY_MS, retryDelay.current * 2);
+      return false;
     } finally {
       inFlight.current = false;
       if (pushAgain.current) {
@@ -523,6 +527,21 @@ export const ModulProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setState,
   });
   const combinedStatus = combineStatus(syncStatus, groupSync.status);
+
+  const saveNow = useCallback(async (): Promise<'saved' | 'local' | 'error'> => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateRef.current));
+    } catch {
+      // abaikan jika kuota penyimpanan penuh
+    }
+    if (!studentClient || !userId || !readyForUser.current) return 'local';
+    clearPushTimer();
+    const [studentOk, groupOk] = await Promise.all([
+      pushNow(),
+      groupSync.ready ? groupSync.flushNow() : Promise.resolve(true),
+    ]);
+    return studentOk && groupOk ? 'saved' : 'error';
+  }, [userId, pushNow, groupSync.ready, groupSync.flushNow]);
 
   const setScreen = (screenNumber: number) => {
     const clamped = Math.max(1, Math.min(18, screenNumber));
@@ -704,6 +723,7 @@ export const ModulProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         resetAllData,
         completionPercent,
         syncStatus: combinedStatus,
+        saveNow,
         signOutAndClear,
         hasLocalOnlyImages,
         groupShared,

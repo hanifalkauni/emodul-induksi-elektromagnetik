@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, Wrench, ArrowRight, Link2, CheckCircle2 } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 
 const CREATIVITY_4_PILLARS = [
   { name: 'Fluency', desc: 'Kelancaran menghasilkan banyak gagasan perbaikan.' },
@@ -155,6 +156,7 @@ export const Screen15Improve: React.FC = () => {
             )}
           </div>
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

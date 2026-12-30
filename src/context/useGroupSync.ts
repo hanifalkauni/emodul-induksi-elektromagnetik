@@ -72,13 +72,13 @@ export function useGroupSync({ enabled, userId, groupId, state, setState, initia
   }, [groupId]);
 
   // ---------------------------------------------------------------- kirim perubahan lokal
-  const flush = useCallback(async () => {
+  const flush = useCallback(async (): Promise<boolean> => {
     const c = studentClient;
     const snap = snapRef.current;
-    if (!c || !groupId || !userId || !snap || !readyRef.current) return;
+    if (!c || !groupId || !userId || !snap || !readyRef.current) return true;
     if (inFlight.current) {
       again.current = true;
-      return;
+      return true;
     }
     inFlight.current = true;
     setStatus('saving');
@@ -138,6 +138,7 @@ export function useGroupSync({ enabled, userId, groupId, state, setState, initia
       retryDelay.current = 2000;
       setStatus(hasChanges(diffLocal(stateRef.current, snap)) ? 'saving' : 'saved');
       if (ch.ideaDeletes.length) scheduleFetchRef.current(500);
+      return true;
     } catch (err) {
       console.warn('Sinkron kelompok gagal, dicoba lagi:', (err as Error)?.message);
       persist();
@@ -145,6 +146,7 @@ export function useGroupSync({ enabled, userId, groupId, state, setState, initia
       if (pushTimer.current) window.clearTimeout(pushTimer.current);
       pushTimer.current = window.setTimeout(() => void flush(), retryDelay.current);
       retryDelay.current = Math.min(MAX_RETRY_MS, retryDelay.current * 2);
+      return false;
     } finally {
       inFlight.current = false;
       if (again.current) {
@@ -312,5 +314,13 @@ export function useGroupSync({ enabled, userId, groupId, state, setState, initia
     }
   }, [setState, userId]);
 
-  return { status, live, toggleVote, ready: Boolean(key) && readyKey === key };
+  const flushNow = useCallback(async (): Promise<boolean> => {
+    if (pushTimer.current) {
+      window.clearTimeout(pushTimer.current);
+      pushTimer.current = null;
+    }
+    return flush();
+  }, [flush]);
+
+  return { status, live, toggleVote, flushNow, ready: Boolean(key) && readyKey === key };
 }

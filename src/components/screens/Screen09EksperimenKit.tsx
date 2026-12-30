@@ -10,6 +10,7 @@ import {
   Link2,
 } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 import { openPrintableLkpd } from '../../utils/exportLkpd';
 import { UploadStatusLine, useSignedUrl } from '../media/StoredImage';
 
@@ -231,6 +232,7 @@ export const Screen09EksperimenKit: React.FC = () => {
             </div>
           </div>
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

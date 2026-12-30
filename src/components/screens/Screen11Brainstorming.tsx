@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Lightbulb, Plus, ThumbsUp, Trash2, CheckCircle2, Cloud, Radio } from 'lucide-react';
 import { useStudentSession } from '../../context/StudentSessionContext';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 import { IdeaNote } from '../../types/emodul';
 
 const NOTE_COLORS: Record<IdeaNote['color'], string> = {
@@ -253,6 +254,7 @@ export const Screen11Brainstorming: React.FC = () => {
             </button>
           </div>
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

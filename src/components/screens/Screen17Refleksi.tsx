@@ -1,6 +1,7 @@
 import React from 'react';
 import { RefreshCw, QrCode, ExternalLink, Printer, Award } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 import { CreativityScores, CollaborationScores } from '../../types/emodul';
 import { openPrintablePortfolio } from '../../utils/exportLkpd';
 
@@ -239,6 +240,7 @@ export const Screen17Refleksi: React.FC = () => {
             <span>Cetak / Unduh Portofolio PDF</span>
           </button>
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

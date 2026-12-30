@@ -1,6 +1,7 @@
 import React from 'react';
 import { Target, CheckSquare, Square, Award } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 
 const LEARNING_OBJECTIVES = [
   'Menjelaskan konsep fluks magnetik.',
@@ -85,6 +86,7 @@ export const Screen04Tujuan: React.FC = () => {
             );
           })}
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

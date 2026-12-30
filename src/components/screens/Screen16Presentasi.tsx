@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Presentation, Wand2, Play, X, Link2 } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 
 const PRESENTATION_SECTIONS = [
   { key: 'masalah', label: '1. Masalah' },
@@ -109,6 +110,7 @@ export const Screen16Presentasi: React.FC = () => {
             className="input w-full px-3.5 py-2.5 text-sm"
           />
         </div>
+        <SaveAnswersBar />
       </div>
 
       {/* Fullscreen Showcase Modal */}

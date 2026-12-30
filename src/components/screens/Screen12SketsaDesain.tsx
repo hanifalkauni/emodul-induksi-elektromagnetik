@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { PencilRuler, Upload, Eraser, CheckCircle2 } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 import { imageSource } from '../../lib/media';
 import { StoredImage, UploadStatusLine } from '../media/StoredImage';
 
@@ -192,6 +193,7 @@ export const Screen12SketsaDesain: React.FC = () => {
             </div>
           </div>
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

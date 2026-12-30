@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { HelpCircle, Sparkles, CheckCircle2, Video } from 'lucide-react';
+import React from 'react';
+import { HelpCircle, Sparkles, Video } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 
 const GUIDING_QUESTIONS = [
   'Mengapa ketiga alat tersebut (dinamo sepeda, genset, dan PLTA) dapat menghasilkan energi listrik?',
@@ -17,12 +18,6 @@ const VIDEO_SLOTS = [
 
 export const Screen05Pemantik: React.FC = () => {
   const { state, updateState, nextScreen } = useModul();
-  const [savedNotice, setSavedNotice] = useState(false);
-
-  const handleLockHypothesis = () => {
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 3000);
-  };
 
   return (
     <div className="space-y-6">
@@ -117,17 +112,9 @@ export const Screen05Pemantik: React.FC = () => {
 
         {/* Initial Hypothesis Editor */}
         <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <label htmlFor="hypothesis-input" className="text-sm font-display font-bold text-slate-900">
-              Tuliskan Hipotesis Awalmu (Dugaan Sementara):
-            </label>
-            {savedNotice && (
-              <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-emerald-700">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                Hipotesis tersimpan!
-              </span>
-            )}
-          </div>
+          <label htmlFor="hypothesis-input" className="block text-sm font-display font-bold text-slate-900">
+            Tuliskan Hipotesis Awalmu (Dugaan Sementara):
+          </label>
           <textarea
             id="hypothesis-input"
             rows={4}
@@ -136,22 +123,17 @@ export const Screen05Pemantik: React.FC = () => {
             placeholder="Tuliskan hipotesis awalmu tentang mengapa lampu LED bisa menyala saat magnet digerakkan keluar-masuk kumparan..."
             className="input w-full p-4 text-sm"
           />
-          <div className="flex flex-wrap items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={handleLockHypothesis}
-              className="btn btn-secondary px-5 py-2.5 text-xs"
-            >
-              Simpan Hipotesis Awal
-            </button>
-            <button
-              type="button"
-              onClick={nextScreen}
-              className="btn btn-primary px-6 py-2.5 text-xs font-bold"
-            >
-              <span>Uji Hipotesis melalui Eksplorasi Konsep →</span>
-            </button>
-          </div>
+          <SaveAnswersBar
+            extraAction={
+              <button
+                type="button"
+                onClick={nextScreen}
+                className="btn btn-primary px-6 py-2.5 text-xs sm:text-sm font-bold"
+              >
+                <span>Uji Hipotesis melalui Eksplorasi Konsep →</span>
+              </button>
+            }
+          />
         </div>
       </div>
     </div>

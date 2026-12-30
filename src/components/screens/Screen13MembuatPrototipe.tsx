@@ -1,6 +1,7 @@
 import React from 'react';
 import { Wrench, Camera, Video, Upload, CheckCircle2, Link2, Trash2 } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 import { imageSource, type ImageKind } from '../../lib/media';
 import { StoredImage, UploadStatusLine } from '../media/StoredImage';
 
@@ -162,6 +163,7 @@ export const Screen13MembuatPrototipe: React.FC = () => {
             className="input w-full px-3.5 py-2.5 text-sm"
           />
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

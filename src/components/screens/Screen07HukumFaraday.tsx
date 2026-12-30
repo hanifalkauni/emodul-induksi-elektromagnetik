@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Gauge, Zap, Sliders } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 
 export const Screen07HukumFaraday: React.FC = () => {
   const { state, updateState } = useModul();
@@ -357,6 +358,7 @@ export const Screen07HukumFaraday: React.FC = () => {
             className="input w-full p-4 text-sm"
           />
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

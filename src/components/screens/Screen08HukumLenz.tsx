@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Compass, ArrowLeft, ArrowRight, RotateCw, RotateCcw, Play, Pause, Lightbulb } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 
 const COIL_X_LIST = [220, 234, 248, 262, 276, 290];
 const COIL_CY = 93;
@@ -565,6 +566,7 @@ export const Screen08HukumLenz: React.FC = () => {
             className="input w-full p-4 text-sm"
           />
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );

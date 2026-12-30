@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Atom, Info, Sliders } from 'lucide-react';
 import { useModul } from '../../context/ModulContext';
+import { SaveAnswersBar } from '../common/SaveAnswersBar';
 
 type VarKey = 'B' | 'A' | 'theta';
 
@@ -292,6 +293,7 @@ export const Screen06FluksMagnetik: React.FC = () => {
             className="input w-full p-4 text-sm"
           />
         </div>
+        <SaveAnswersBar />
       </div>
     </div>
   );
